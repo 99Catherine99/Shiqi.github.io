@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "About & Research"
-permalink: /about-research/
+permalink: /about/
 author_profile: true
 ---
 
