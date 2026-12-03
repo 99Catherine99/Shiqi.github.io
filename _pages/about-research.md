@@ -11,19 +11,17 @@ I am an interdisciplinary researcher working at the intersection of **Artificial
 
 Banking and finance offer a compelling setting: high-stakes decisions, complex dependencies, evolving economic conditions, and significant consequences for individuals, institutions, and society. I use these challenges both to motivate methodological developments and to investigate fundamental questions about the interaction between **AI, economic behaviour, and financial decision-making**.
 
-## Research Philosophy: Beyond the Benefits of AI
+## 1. Risks of AI
 
-AI is transforming how financial institutions assess risk, allocate credit, and make decisions. Much discussion focuses on its potential to improve prediction, efficiency, and profitability. These benefits matter, but they are only one side of the story.
+AI is transforming how financial institutions assess risk, allocate credit, and make decisions. Much discussion focuses on its potential to improve prediction, efficiency, and profitability. **As AI becomes more influential in economic decision-making, an important question emerges: whether we can trust the decisions it makes.**
 
-**As AI becomes more influential in economic decision-making, an equally important question emerges: not simply what AI can achieve, but whether we can trust the decisions it makes.**
-
-An algorithm may achieve excellent predictive performance while producing **systematically unequal outcomes**. A model may be statistically accurate but fail to reflect **regulatory requirements, economic mechanisms, or the changing environment** in which it operates. Data limitations, historical inequalities, and poorly understood dependencies may introduce risks that conventional performance measures fail to detect.
+An algorithm may achieve excellent predictive performance while producing **systematically unequal outcomes**. A model may be statistically accurate but fail to reflect **regulatory requirements, economic mechanisms** in which it operates. Data limitations, historical inequalities, and poorly understood dependencies may introduce risks that conventional performance measures fail to detect.
 
 These concerns are especially important in banking, where algorithmic decisions shape access to credit, financial opportunities, and long-term economic outcomes. If left unexamined, automated decision-making may not only reproduce existing inequalities but **reinforce them over time**.
 
 My research therefore **moves beyond prediction alone**. I aim to develop AI and statistical methodologies that help **identify hidden risks, explain algorithmic behaviour, quantify uncertainty, and design more responsible decision-making systems**.
 
-## 2. Spatio-Temporal Statistics, Graph-Based Models, and Financial Risk
+## 2. Spatio-Temporal Statistics
 
 Another major direction concerns the **statistical modelling of complex dependencies across space, time, and interconnected economic systems**.
 
