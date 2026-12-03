@@ -9,7 +9,6 @@ author_profile: true
 
 I am an interdisciplinary researcher working at the intersection of **Artificial Intelligence (AI), Statistics, Finance, and Banking**. I work on **statistical learning and machine learning** to build models that are **predictive, interpretable, reliable, and economically meaningful**.
 
-Banking and finance offer a compelling setting: high-stakes decisions, complex dependencies, evolving economic conditions, and significant consequences for individuals, institutions, and society. I use these challenges both to motivate methodological developments and to investigate fundamental questions about the interaction between **AI, economic behaviour, and financial decision-making**.
 
 ## 1. Risks of AI
 
