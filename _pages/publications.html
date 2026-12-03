@@ -5,32 +5,663 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
+{% assign categories = "job_market_paper,working_papers,work_in_progress" | split: "," %}
+
+{% for cat in categories %}
+
+  {% case cat %}
+    {% when "job_market_paper" %}
+      <h2>Job Market Paper</h2>
+    {% when "working_papers" %}
+      <h2>Working Papers</h2>
+    {% when "work_in_progress" %}
+      <h2>Work in Progress</h2>
+  {% endcase %}
+
+  <hr />
+
+  {% assign papers = site.publications | where: "category", cat | sort: "date" | reverse %}
+
+  {% for post in papers %}
+
+    {% if post.permalink == "/publication/job-market-paper/" or post.permalink == "/publication/job-market-paper" %}
+
+      <!-- JOB MARKET PAPER -->
+      <div style="margin-bottom: 45px;">
+
+        <h3 style="margin-bottom: 8px;">
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title }}
+          </a>
+        </h3>
+
+        <!-- Author -->
+        <p style="margin: 0 0 6px 0; font-size: 0.95em;">
+          <strong>{{ post.authors | default: "Shiqi Fang" | escape }}</strong>
+        </p>
+
+        <!-- Paper status -->
+        <p style="
+          font-size: 0.88em;
+          color: #666;
+          margin: 0 0 14px 0;
+        ">
+          <em>
+            {{ post.status | default: "Under review at the European Journal of Operational Research (EJOR, ABS 4)" | escape }}
+          </em>
+        </p>
+
+        <!-- Short research description -->
+        <p style="
+          font-size: 0.92em;
+          line-height: 1.7;
+          margin-bottom: 12px;
+        ">
+          This paper develops a Bayesian discrete-time survival model
+          incorporating dynamic industrial graphs to capture evolving
+          cross-area dependence in mortgage default risk. Using U.S.
+          mortgage data, the proposed model improves model fit and
+          out-of-sample default discrimination compared with static
+          industrial graph specifications.
+        </p>
+
+        <!-- Paper links -->
+        <p style="font-size: 0.9em; margin-bottom: 22px;">
+
+          <a href="https://arxiv.org/abs/2610.18795"
+             target="_blank"
+             rel="noopener noreferrer">
+            arXiv
+          </a>
+
+          {% if post.paperurl %}
+            &nbsp; | &nbsp;
+            <a href="{{ post.paperurl }}"
+               target="_blank"
+               rel="noopener noreferrer">
+              PDF
+            </a>
+          {% endif %}
+
+          &nbsp; | &nbsp;
+          <a href="{{ post.url | relative_url }}">
+            Abstract &amp; Details
+          </a>
+
+        </p>
+
+        <!-- Figure 1 and Figure 2 side by side -->
+        <div style="
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: flex-start;
+          gap: 16px;
+          margin-top: 20px;
+        ">
+
+          <!-- Figure 1 -->
+          <div style="
+            flex: 1 1 220px;
+            max-width: 340px;
+            text-align: center;
+          ">
+
+            <img
+              src="{{ '/images/publications/fig1.png' | relative_url }}"
+              alt="Static industrial graph"
+              style="
+                width: 100%;
+                height: auto;
+                border-radius: 4px;
+              ">
+
+            <p style="
+              font-size: 0.8em;
+              color: #666;
+              margin-top: 8px;
+            ">
+              <strong>Fig. 1.</strong>
+              Static industrial graph.
+            </p>
+
+          </div>
+
+          <!-- Figure 2 -->
+          <div style="
+            flex: 1 1 220px;
+            max-width: 340px;
+            text-align: center;
+          ">
+
+            <img
+              src="{{ '/images/publications/fig2.png' | relative_url }}"
+              alt="Dynamic industrial graph"
+              style="
+                width: 100%;
+                height: auto;
+                border-radius: 4px;
+              ">
+
+            <p style="
+              font-size: 0.8em;
+              color: #666;
+              margin-top: 8px;
+            ">
+              <strong>Fig. 2.</strong>
+              Dynamic industrial graph.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- Figure 3 below -->
+        <div style="
+          margin-top: 24px;
+          text-align: center;
+        ">
+
+          <img
+            src="{{ '/images/publications/fig3.png' | relative_url }}"
+            alt="Framework of the proposed model"
+            style="
+              display: block;
+              width: 100%;
+              max-width: 500px;
+              height: auto;
+              margin: 0 auto;
+              border-radius: 4px;
+            ">
+
+          <p style="
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 8px;
+          ">
+            <strong>Fig. 3.</strong>
+            Framework of the proposed model.
+          </p>
+
+        </div>
+
+      </div>
+
+    {% elsif post.permalink == "/publication/dynamic-disparity-monitoring/" or post.permalink == "/publication/dynamic-disparity-monitoring" %}
+
+      <!-- DYNAMIC DISPARITY MONITORING -->
+      <div style="margin-bottom: 45px;">
+
+        <!-- Paper title -->
+        <h3 style="margin-bottom: 8px;">
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title }}
+          </a>
+        </h3>
+
+        <!-- Authors -->
+        {% if post.authors %}
+          <p style="
+            margin: 0 0 6px 0;
+            font-size: 0.95em;
+          ">
+            <strong>{{ post.authors | escape }}</strong>
+          </p>
+        {% endif %}
+
+        <!-- Review status -->
+        {% if post.status %}
+          <p style="
+            font-size: 0.88em;
+            color: #666;
+            margin: 0 0 14px 0;
+          ">
+            <em>{{ post.status | escape }}</em>
+          </p>
+        {% endif %}
+
+        <!-- Short description -->
+        {% if post.excerpt %}
+          <p style="
+            font-size: 0.92em;
+            line-height: 1.7;
+            margin-bottom: 12px;
+          ">
+            {{ post.excerpt | markdownify | strip_html }}
+          </p>
+        {% endif %}
+
+        <!-- PDF visibility control -->
+        <p style="
+          font-size: 0.9em;
+          margin-bottom: 22px;
+        ">
+
+          <a href="{{ post.url | relative_url }}">
+            Abstract &amp; Details
+          </a>
+
+          {% if post.pdf_public == true and post.pdf_path %}
+            &nbsp; | &nbsp;
+            <a href="{{ post.pdf_path | relative_url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+              {{ post.pdf_label | default: "Download PDF" | escape }}
+            </a>
+          {% endif %}
+
+        </p>
+
+        <!-- Paper-specific figure -->
+        {% if post.figure %}
+
+          <div style="
+            margin-top: 22px;
+            margin-bottom: 35px;
+            text-align: center;
+          ">
+
+            <img
+              src="{{ post.figure | relative_url }}"
+              alt="Dynamic disparity monitoring framework"
+              style="
+                display: block;
+                width: 100%;
+                max-width: 480px;
+                height: auto;
+                margin: 0 auto;
+                border-radius: 4px;
+              ">
+
+            {% if post.figure_caption %}
+              <p style="
+                font-size: 0.8em;
+                color: #666;
+                margin-top: 8px;
+                line-height: 1.4;
+              ">
+                {{ post.figure_caption | escape }}
+              </p>
+            {% endif %}
+
+          </div>
+
+        {% endif %}
+
+      </div>
+
+    
+    
+    {% elsif post.permalink == "/publication/bias-mitigation/" or post.permalink == "/publication/bias-mitigation" %}
+
+      <!-- BIAS MITIGATION WORKING PAPER -->
+      <div style="margin-bottom: 45px;">
+
+        <h3 style="margin-bottom: 8px;">
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title }}
+          </a>
+        </h3>
+
+        <p style="margin: 0 0 6px; font-size: 0.95em;">
+          <strong>{{ post.authors | escape }}</strong>
+        </p>
+
+        {% if post.status %}
+          <p style="font-size: 0.88em; color: #666; margin: 0 0 14px;">
+            <em>{{ post.status | escape }}</em>
+          </p>
+        {% endif %}
+
+        {% if post.excerpt %}
+          <div style="font-size: 0.92em; line-height: 1.7; margin-bottom: 12px;">
+            {{ post.excerpt | markdownify }}
+          </div>
+        {% endif %}
+
+        <p style="font-size: 0.9em; margin-bottom: 18px;">
+          <a href="{{ post.url | relative_url }}">
+            Abstract &amp; Details
+          </a>
+
+          {% if post.pdf_public == true and post.pdf_path %}
+            &nbsp; | &nbsp;
+            <a href="{{ post.pdf_path | relative_url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+              {{ post.pdf_label | default: "Download PDF" | escape }}
+            </a>
+          {% endif %}
+        </p>
+
+        <!-- ONLY Experimental Framework on Publications page -->
+        {% if post.figure %}
+          <div style="text-align: center; margin: 18px 0 30px;">
+
+            <img
+              src="{{ post.figure | relative_url }}"
+              alt="Experimental framework"
+              style="
+                display: block;
+                width: 100%;
+                max-width: 440px;
+                height: auto;
+                margin: 0 auto;
+                border-radius: 4px;
+              ">
+
+            {% if post.figure_caption %}
+              <p style="font-size: 0.8em; color: #666; margin-top: 8px;">
+                {{ post.figure_caption | escape }}
+              </p>
+            {% endif %}
+
+          </div>
+        {% endif %}
+
+      </div>
+
+        {% elsif post.permalink == "/publication/effort-parity-credit-scoring/" or post.permalink == "/publication/effort-parity-credit-scoring" %}
+
+      <!-- EFFORT PARITY PAPER -->
+      <div style="margin-bottom: 45px;">
+
+        <h3 style="margin-bottom: 8px;">
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title }}
+          </a>
+        </h3>
+
+        <p style="margin: 0 0 6px 0; font-size: 0.95em;">
+          <strong>{{ post.authors | escape }}</strong>
+        </p>
+
+        {% if post.status %}
+          <p style="font-size: 0.88em; color: #666; margin: 0 0 14px 0;">
+            <em>{{ post.status | escape }}</em>
+          </p>
+        {% endif %}
+
+        {% if post.excerpt %}
+          <div style="font-size: 0.92em; line-height: 1.7; margin-bottom: 12px;">
+            {{ post.excerpt | markdownify }}
+          </div>
+        {% endif %}
+
+        <p style="font-size: 0.9em; margin-bottom: 20px;">
+          <a href="{{ post.arxivurl }}" target="_blank" rel="noopener noreferrer">arXiv</a>
+          &nbsp; | &nbsp;
+          <a href="{{ post.paperurl }}" target="_blank" rel="noopener noreferrer">PDF</a>
+          &nbsp; | &nbsp;
+          <a href="{{ post.url | relative_url }}">Abstract &amp; Details</a>
+        </p>
+
+        <div style="
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: flex-start;
+          gap: 16px;
+          margin: 20px 0 28px;
+        ">
+
+          {% if post.figure1 %}
+          <div style="
+            flex: 0 1 260px;
+            max-width: 260px;
+            min-width: 200px;
+            text-align: center;
+          ">
+            <img
+              src="{{ post.figure1 | relative_url }}"
+              alt="Feature-independent effort parity trade-off"
+              style="width: 100%; height: auto; border-radius: 4px;">
+            <p style="font-size: 0.8em; color: #666; margin-top: 8px; line-height: 1.4;">
+              {{ post.figure1_caption | escape }}
+            </p>
+          </div>
+          {% endif %}
+
+          {% if post.figure2 %}
+          <div style="
+            flex: 0 1 260px;
+            max-width: 260px;
+            min-width: 200px;
+            text-align: center;
+          ">
+            <img
+              src="{{ post.figure2 | relative_url }}"
+              alt="Causal effort parity trade-off"
+              style="width: 100%; height: auto; border-radius: 4px;">
+            <p style="font-size: 0.8em; color: #666; margin-top: 8px; line-height: 1.4;">
+              {{ post.figure2_caption | escape }}
+            </p>
+          </div>
+          {% endif %}
+
+          {% if post.figure3 %}
+          <div style="
+            flex: 0 1 260px;
+            max-width: 260px;
+            min-width: 200px;
+            text-align: center;
+          ">
+            <img
+              src="{{ post.figure3 | relative_url }}"
+              alt="Case study and improvement plans"
+              style="width: 100%; height: auto; border-radius: 4px;">
+            <p style="font-size: 0.8em; color: #666; margin-top: 8px; line-height: 1.4;">
+              {{ post.figure3_caption | escape }}
+            </p>
+          </div>
+          {% endif %}
+
+        </div>
+
+      </div>
+    
+    {% elsif post.permalink == "/publication/profitability-fairness-feature-selection/" or post.permalink == "/publication/profitability-fairness-feature-selection" %}
+
+      <!-- PROFITABILITY AND FAIRNESS WORKING PAPER -->
+      <div style="margin-bottom: 45px;">
+
+        <h3 style="margin-bottom: 8px;">
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title }}
+          </a>
+        </h3>
+
+        <p style="margin: 0 0 6px; font-size: 0.95em;">
+          <strong>{{ post.authors | escape }}</strong>
+        </p>
+
+        {% if post.status %}
+          <p style="font-size: 0.88em; color: #666; margin: 0 0 14px;">
+            <em>{{ post.status | escape }}</em>
+          </p>
+        {% endif %}
+
+        {% if post.excerpt %}
+          <div style="font-size: 0.92em; line-height: 1.7; margin-bottom: 12px;">
+            {{ post.excerpt | markdownify }}
+          </div>
+        {% endif %}
+
+        <p style="font-size: 0.9em; margin-bottom: 18px;">
+          <a href="{{ post.url | relative_url }}">
+            Abstract &amp; Details
+          </a>
+
+          {% if post.pdf_public == true and post.pdf_path %}
+            &nbsp; | &nbsp;
+            <a href="{{ post.pdf_path | relative_url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+              {{ post.pdf_label | default: "Download PDF" | escape }}
+            </a>
+          {% endif %}
+        </p>
+
+        <!-- One research figure -->
+        {% if post.figure %}
+          <div style="text-align: center; margin: 18px 0 30px;">
+
+            <img
+              src="{{ post.figure | relative_url }}"
+              alt="Profitability and fairness trade-offs in credit scoring"
+              style="
+                display: block;
+                width: 100%;
+                max-width: 480px;
+                height: auto;
+                margin: 0 auto;
+                border-radius: 4px;
+              ">
+
+            {% if post.figure_caption %}
+              <p style="
+                font-size: 0.8em;
+                color: #666;
+                line-height: 1.5;
+                margin-top: 8px;
+              ">
+                {{ post.figure_caption | escape }}
+              </p>
+            {% endif %}
+
+          </div>
+        {% endif %}
+
+      </div>
+    
+        {% elsif post.permalink == "/publication/peer-induced-fairness/" or post.permalink == "/publication/peer-induced-fairness" %}
+
+      <!-- PEER-INDUCED FAIRNESS WORKING PAPER -->
+      <div style="margin-bottom: 45px;">
+
+        <h3 style="margin-bottom: 8px;">
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title }}
+          </a>
+        </h3>
+
+        <p style="margin: 0 0 6px; font-size: 0.95em;">
+          <strong>{{ post.authors | escape }}</strong>
+        </p>
+
+        {% if post.excerpt %}
+          <div style="font-size: 0.92em; line-height: 1.7; margin-bottom: 12px;">
+            {{ post.excerpt | markdownify }}
+          </div>
+        {% endif %}
+
+        <p style="font-size: 0.9em; margin-bottom: 18px;">
+          <a href="{{ post.arxivurl }}"
+             target="_blank"
+             rel="noopener noreferrer">
+            arXiv
+          </a>
+          &nbsp; | &nbsp;
+          <a href="{{ post.paperurl }}"
+             target="_blank"
+             rel="noopener noreferrer">
+            PDF
+          </a>
+          &nbsp; | &nbsp;
+          <a href="{{ post.url | relative_url }}">
+            Abstract &amp; Details
+          </a>
+        </p>
+
+        {% if post.figure %}
+          <div style="text-align: center; margin: 18px 0 30px;">
+
+            <img
+              src="{{ post.figure | relative_url }}"
+              alt="Peer-induced fairness auditing results"
+              style="
+                display: block;
+                width: 100%;
+                max-width: 480px;
+                height: auto;
+                margin: 0 auto;
+                border-radius: 4px;
+              ">
+
+            {% if post.figure_caption %}
+              <p style="
+                font-size: 0.8em;
+                color: #666;
+                line-height: 1.5;
+                margin-top: 8px;
+              ">
+                {{ post.figure_caption | escape }}
+              </p>
+            {% endif %}
+
+          </div>
+        {% endif %}
+
+      </div>
+
+    {% elsif post.permalink == "/publication/multivariate-graph-pd-lgd/" or post.permalink == "/publication/multivariate-graph-pd-lgd" %}
+
+      <!-- MULTIVARIATE GRAPH WORKING PAPER -->
+      <div style="margin-bottom: 45px;">
+        <h3 style="margin-bottom: 8px;">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h3>
+
+        <p style="margin: 0 0 6px; font-size: 0.95em;">
+          <strong>{{ post.authors | escape }}</strong>
+        </p>
+
+        {% if post.status %}
+          <p style="font-size: 0.88em; color: #666; margin: 0 0 14px;">
+            <em>{{ post.status | escape }}</em>
+          </p>
+        {% endif %}
+
+        {% if post.excerpt %}
+          <div style="font-size: 0.92em; line-height: 1.7; margin-bottom: 12px;">
+            {{ post.excerpt | markdownify }}
+          </div>
+        {% endif %}
+
+        <p style="font-size: 0.9em; margin-bottom: 18px;">
+          <a href="{{ post.url | relative_url }}">Abstract &amp; Details</a>
+          {% if post.pdf_public == true and post.pdf_path %}
+            &nbsp; | &nbsp;
+            <a href="{{ post.pdf_path | relative_url }}" target="_blank" rel="noopener noreferrer">
+              {{ post.pdf_label | default: "Download PDF" | escape }}
+            </a>
+          {% endif %}
+        </p>
+
+        {% if post.figure %}
+          <div style="text-align: center; margin: 18px 0 30px;">
+            <img src="{{ post.figure | relative_url }}"
+                 alt="Multivariate graph-structured modelling framework"
+                 style="display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; border-radius: 4px;">
+            {% if post.figure_caption %}
+              <p style="font-size: 0.8em; color: #666; line-height: 1.5; margin-top: 8px;">
+                {{ post.figure_caption | escape }}
+              </p>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+
+    {% else %}
+
+      <!-- Other papers -->
       {% include archive-single.html %}
-    {% endfor %}
+
+    {% endif %}
+
   {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
 
-
-
+{% endfor %}

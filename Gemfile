@@ -12,3 +12,8 @@ end
 
 gem 'kramdown'
 gem 'kramdown-parser-gfm'
+
+gem "webrick", "~> 1.9"
+gem "logger", "~> 1.7"
+
+gem "tzinfo-data", platforms: [:windows, :jruby]
