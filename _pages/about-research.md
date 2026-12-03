@@ -13,13 +13,9 @@ Banking and finance offer a compelling setting: high-stakes decisions, complex d
 
 ## 1. Risks of AI
 
-AI is transforming how financial institutions assess risk, allocate credit, and make decisions. Much discussion focuses on its potential to improve prediction, efficiency, and profitability. **As AI becomes more influential in economic decision-making, an important question emerges: whether we can trust the decisions it makes.**
+AI is transforming how financial institutions assess risk, allocate credit, and make decisions. Much discussion focuses on its potential to improve prediction, efficiency, and profitability. A model may be statistically accurate but fail to reflect **regulatory requirements, economic mechanisms** in which it operates. Data limitations, historical inequalities, and poorly understood dependencies may introduce risks that conventional performance measures fail to detect. These concerns are especially important in banking, where algorithmic decisions shape access to credit, financial opportunities, and long-term economic outcomes. If left unexamined, automated decision-making may not only reproduce existing inequalities but **reinforce them over time**.
 
-An algorithm may achieve excellent predictive performance while producing **systematically unequal outcomes**. A model may be statistically accurate but fail to reflect **regulatory requirements, economic mechanisms** in which it operates. Data limitations, historical inequalities, and poorly understood dependencies may introduce risks that conventional performance measures fail to detect.
-
-These concerns are especially important in banking, where algorithmic decisions shape access to credit, financial opportunities, and long-term economic outcomes. If left unexamined, automated decision-making may not only reproduce existing inequalities but **reinforce them over time**.
-
-My research therefore **moves beyond prediction alone**. I aim to develop AI and statistical methodologies that help **identify hidden risks, explain algorithmic behaviour, quantify uncertainty, and design more responsible decision-making systems**.
+My research therefore is to develop AI and statistical methodologies that help **identify hidden risks, explain algorithmic behaviour, quantify uncertainty, and design more responsible decision-making systems**.
 
 ## 2. Spatio-Temporal Statistics
 
