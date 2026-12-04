@@ -3,7 +3,7 @@ title: "Research on Economic and Financial Development of Shantou City"
 collection: publications
 category: regional_policy_research
 permalink: /publication/shantou-economic-financial-development/
-authors: "Xiaoling Zhen, Shiqi Fang, Xiao Yang, Shuming Tang, Huan Liu, Qian Liu, Siyi Li"
+authors: "Shiqi Fang, Xiao Yang"
 status: "Research Report (In Chinese)"
 excerpt: >-
   This report examines the economic and financial development
