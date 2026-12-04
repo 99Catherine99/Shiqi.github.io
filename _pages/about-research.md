@@ -39,6 +39,24 @@ My research follows two complementary lines:
 
 2. **A critical perspective on the AI era:** rather than focusing solely on efficiency and predictive power, I examine the negative consequences AI may bring—such as opacity and the amplification of social inequality—and develop methods to mitigate these risks.
 
-These lines reflect my broader goal of building AI systems that are not only effective but also trustworthy, explainable, and socially responsible.
+
+<div style="margin: 18px 0 24px 0;">
+  <a href="{{ '/collaboration/' | relative_url }}"
+     style="font-weight: 600; text-decoration: none;">
+    <i class="fas fa-project-diagram"
+       aria-hidden="true"></i>
+    Explore My Collaboration Network
+  </a>
+
+  <p style="
+    font-size: 0.88em;
+    color: #59636d;
+    margin-top: 5px;
+  ">
+    Explore my research collaborations and academic
+    connections through an interactive network.
+  </p>
+</div>
+
 
 
