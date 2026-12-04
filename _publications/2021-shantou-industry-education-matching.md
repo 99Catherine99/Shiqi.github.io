@@ -4,7 +4,7 @@ collection: publications
 category: regional_policy_research
 permalink: /publication/shantou-industry-education-matching/
 date: 2021-10-20
-authors: "Xiaoling Zheng, Shiqi Fang, Xiao Yang, Shuming Tang, Huan Liu, Qian Liu, Siyi Li"
+authors: "Xiaoling Zheng, Shiqi Fang, Xiao Yang, Shumin Tang, Huan Liu, Qian Liu, Siyi Li"
 status: "Research Report (In Chinese)"
 excerpt: >-
   This report examines the alignment between higher education
