@@ -656,12 +656,56 @@ author_profile: true
         {% endif %}
       </div>
 
+    
+    {% elsif cat == "regional_policy_research" %}
+
+      <!-- REGIONAL ECONOMIC & POLICY RESEARCH -->
+      <div style="margin-bottom: 36px;">
+
+        <h3 style="margin-bottom: 8px;">
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title }}
+          </a>
+        </h3>
+
+        <p style="margin: 0 0 6px; font-size: 0.95em;">
+          <strong>{{ post.authors | default: "Shiqi Fang" | escape }}</strong>
+        </p>
+
+        <p style="font-size: 0.88em; color: #666; margin: 0 0 12px;">
+          <em>Research Report (In Chinese)</em>
+        </p>
+
+        {% if post.excerpt %}
+          <div style="font-size: 0.92em; line-height: 1.65; margin-bottom: 12px;">
+            {{ post.excerpt | markdownify }}
+          </div>
+        {% endif %}
+
+        <p style="font-size: 0.9em; margin-bottom: 18px;">
+          <a href="{{ post.url | relative_url }}">
+            Abstract &amp; Details
+          </a>
+
+          {% if post.pdf_public == true and post.pdf_path %}
+            &nbsp; | &nbsp;
+            <a href="{{ post.pdf_path | relative_url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+              Download PDF (Chinese)
+            </a>
+          {% endif %}
+        </p>
+
+      </div>
+
     {% else %}
 
       <!-- Other papers -->
       {% include archive-single.html %}
 
     {% endif %}
+
 
   {% endfor %}
 
