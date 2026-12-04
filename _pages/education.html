@@ -1,16 +1,26 @@
 ---
 layout: single
-title: ""
+title: "Education"
 permalink: /education/
 author_profile: true
 ---
 
 <style>
-  .edu-entry {
+  /* Overall education page */
+  .education-page {
+    margin-top: 12px;
     margin-bottom: 30px;
+    font-size: 0.95em;
+    line-height: 1.7;
+    color: inherit;
   }
 
-  .edu-heading {
+  /* Education entries */
+  .education-page .edu-entry {
+    margin-bottom: 24px;
+  }
+
+  .education-page .edu-heading {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -19,231 +29,331 @@ author_profile: true
     margin-bottom: 5px;
   }
 
-  .edu-university {
-    font-size: 1.1em;
+  .education-page .edu-university {
+    font-size: 1.12em;
     font-weight: 700;
+    line-height: 1.5;
+    color: inherit;
   }
 
-  .edu-date {
-    font-size: 0.6em;
-    color: #666;
+  .education-page .edu-date {
+    font-size: 0.88em;
+    color: inherit;
+    opacity: 0.8;
     white-space: nowrap;
   }
 
-  .edu-degree {
-    font-size: 0.95em;
+  .education-page .edu-degree {
+    font-size: 1em;
     font-style: italic;
-    margin-bottom: 8px;
+    line-height: 1.6;
+    margin: 0 0 10px 0;
+    color: inherit;
   }
 
-  /* Smaller text and tighter spacing for all education details */
-  
-  .edu-details {
-    font-size: 0.5em;
-    line-height: 1.1;
-    margin: 0 0 0.5px 0;
-    padding-left: 16px;
+  /* Education details */
+  .education-page .edu-details {
     position: relative;
+    font-size: 0.95em;
+    line-height: 1.7;
+    margin: 0 0 5px 0;
+    padding-left: 18px;
+    color: inherit;
   }
-  
-  .edu-details::before {
+
+  .education-page .edu-details::before {
     content: "•";
     position: absolute;
     left: 0;
-    color: #555;
-    font-size: 1em;
+    top: 0;
+    color: inherit;
+    opacity: 0.7;
   }
 
+  .education-page .edu-details strong {
+    font-weight: 700;
+  }
 
-  .award-entry {
+  /* Divider between universities */
+  .education-page .edu-divider {
+    border: 0;
+    border-top: 1px solid rgba(128,128,128,0.25);
+    margin: 22px 0 24px;
+  }
+
+  /* Academic Funding and Awards headings */
+  .education-page .edu-section-title {
+    font-size: 1.2em;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 36px 0 16px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(128,128,128,0.25);
+    color: inherit;
+  }
+
+  /* Funding and award entries */
+  .education-page .award-entry {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    padding: 8px 0;
-    border-bottom: 1px solid #eee;
-    font-size: 0.9em;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(128,128,128,0.15);
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: inherit;
   }
 
-  .award-date {
-    color: #666;
-    white-space: nowrap;
+  .education-page .award-entry span:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .education-page .award-date {
+    flex-shrink: 0;
     font-size: 0.9em;
+    color: inherit;
+    opacity: 0.8;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .education-page {
+      font-size: 0.95em;
+    }
+
+    .education-page .edu-heading {
+      gap: 4px 10px;
+    }
+
+    .education-page .edu-date {
+      font-size: 0.85em;
+    }
+
+    .education-page .edu-details {
+      padding-left: 16px;
+    }
+
+    .education-page .award-entry {
+      align-items: flex-start;
+    }
+
+    .education-page .award-date {
+      font-size: 0.85em;
+    }
   }
 </style>
 
-<h2 style="margin-top: 0; margin-bottom: 28px;">Education</h2>
+<div class="education-page">
 
-<!-- University of Edinburgh -->
+  <!-- ======================== -->
+  <!-- EDUCATION -->
+  <!-- ======================== -->
 
-<div class="edu-entry">
+  <!-- University of Edinburgh -->
 
-  <div class="edu-heading">
-    <span class="edu-university">
-      University of Edinburgh
+  <section class="edu-entry">
+
+    <div class="edu-heading">
+      <span class="edu-university">
+        University of Edinburgh
+      </span>
+
+      <span class="edu-date">
+        Sep 2022 – Mar 2027
+      </span>
+    </div>
+
+    <p class="edu-degree">
+      PhD in Management Science and Business Economics
+    </p>
+
+    <p class="edu-details">
+      <strong>Department:</strong>
+      Business School Management Science and Business Economics
+    </p>
+
+    <p class="edu-details">
+      <strong>Research Areas:</strong>
+      Algorithmic Fairness, Explainability,
+      Spatio-Temporal Statistics, and Statistical Modelling
+    </p>
+
+  </section>
+
+  <hr class="edu-divider">
+
+  <!-- University of Essex -->
+
+  <section class="edu-entry">
+
+    <div class="edu-heading">
+      <span class="edu-university">
+        University of Essex
+      </span>
+
+      <span class="edu-date">
+        Oct 2019 – Jan 2021
+      </span>
+    </div>
+
+    <p class="edu-degree">
+      Master's Degree in Computational Finance
+    </p>
+
+    <p class="edu-details">
+      <strong>Department:</strong>
+      Research Centre for Computational Finance and Economic Agents
+    </p>
+
+    <p class="edu-details">
+      <strong>Relevant Coursework:</strong>
+      Big Data, Python Programming,
+      Financial and Economic Modelling,
+      and Quantitative Finance
+    </p>
+
+    <p class="edu-details">
+      <strong>Academic Performance:</strong>
+      First-Class Honours
+    </p>
+
+  </section>
+
+  <hr class="edu-divider">
+
+  <!-- Jiangxi University of Finance and Economics -->
+
+  <section class="edu-entry">
+
+    <div class="edu-heading">
+      <span class="edu-university">
+        Jiangxi University of Finance and Economics
+      </span>
+
+      <span class="edu-date">
+        Sep 2016 – Jul 2020
+      </span>
+    </div>
+
+    <p class="edu-degree">
+      Bachelor's Degree in International Finance
+    </p>
+
+    <p class="edu-details">
+      <strong>Department:</strong>
+      International School
+    </p>
+
+    <p class="edu-details">
+      <strong>Relevant Coursework:</strong>
+      Financial Engineering, Quantitative Engineering,
+      Quantitative Economics, and Money and Banking
+    </p>
+
+    <p class="edu-details">
+      <strong>Academic Performance:</strong>
+      GPA: <strong>91.72/100</strong>;
+      ranked in the <strong>top 1%</strong> of the major,
+      with an annual GPA above 90 throughout four years
+    </p>
+
+    <p class="edu-details">
+      <strong>Professional Qualification:</strong>
+      Financial Risk Manager (FRM)
+    </p>
+
+  </section>
+
+
+  <!-- ======================== -->
+  <!-- ACADEMIC FUNDING -->
+  <!-- ======================== -->
+
+  <h2 class="edu-section-title">
+    Academic Funding
+  </h2>
+
+  <div class="award-entry">
+    <span>
+      Edinburgh Futures Institute – Research Dissemination Fund
     </span>
-    <span class="edu-date">
-      Sep 2022 – Mar 2027
-    </span>
+    <span class="award-date">£1,000</span>
   </div>
 
-  <div class="edu-degree">
-    PhD in Management Science and Business Economics
-  </div>
-
-  <p class="edu-details">
-    <strong>Department:</strong> Business School Management Science and Business Economics
-  </p>
-
-  <p class="edu-details">
-    <strong>Research Areas:</strong>
-    Algorithmic Fairness, Explainability, Spatio-Temporal Statistics,
-    and Statistical Modelling
-  </p>
-
-</div>
-
-<hr>
-
-<!-- University of Essex -->
-
-<div class="edu-entry">
-
-  <div class="edu-heading">
-    <span class="edu-university">
-      University of Essex
+  <div class="award-entry">
+    <span>
+      Statistical Learning Group Funding
     </span>
-    <span class="edu-date">
-      Oct 2019 – Jan 2021
+    <span class="award-date">£950</span>
+  </div>
+
+
+  <!-- ======================== -->
+  <!-- HONOURS & AWARDS -->
+  <!-- ======================== -->
+
+  <h2 class="edu-section-title">
+    Honours &amp; Awards
+  </h2>
+
+  <div class="award-entry">
+    <span>
+      <strong>First-Class Honours (Master's Degree)</strong>
     </span>
+    <span class="award-date">Nov 2020</span>
   </div>
 
-  <div class="edu-degree">
-    Master's Degree in Computational Finance
-  </div>
-
-  <p class="edu-details">
-    <strong>Department:</strong>
-    Research Centre for Computational Finance and Economic Agents
-  </p>
-
-  <p class="edu-details">
-    <strong>Relevant Coursework:</strong>
-    Big Data, Python Programming,
-    Financial and Economic Modelling,
-    and Quantitative Finance
-  </p>
-
-  <p class="edu-details">
-    <strong>Academic Performance:</strong>
-    First-Class Honours
-  </p>
-
-</div>
-
-<hr>
-
-<!-- Jiangxi University of Finance and Economics -->
-
-<div class="edu-entry">
-
-  <div class="edu-heading">
-    <span class="edu-university">
-      Jiangxi University of Finance and Economics
+  <div class="award-entry">
+    <span>
+      <strong>Outstanding Graduate Award (University Level)</strong>
     </span>
-    <span class="edu-date">
-      Sep 2016 – Jul 2020
+    <span class="award-date">May 2020</span>
+  </div>
+
+  <div class="award-entry">
+    <span>
+      Outstanding Communist Youth League Member (University Level)
     </span>
+    <span class="award-date">May 2020</span>
   </div>
 
-  <div class="edu-degree">
-    Bachelor's Degree in International Finance
+  <div class="award-entry">
+    <span>
+      Special Scholarship for Overseas Study (University Level)
+    </span>
+    <span class="award-date">Aug 2019</span>
   </div>
 
-  <p class="edu-details">
-    <strong>Department:</strong> International School
-  </p>
+  <div class="award-entry">
+    <span>
+      Outstanding Academic Achievement Award (University Level, Twice)
+    </span>
+    <span class="award-date">Jun 2019</span>
+  </div>
 
-  <p class="edu-details">
-    <strong>Relevant Coursework:</strong>
-    Financial Engineering, Quantitative Engineering,
-    Quantitative Economics, and Money and Banking
-  </p>
+  <div class="award-entry">
+    <span>
+      Outstanding Student Award (University Level)
+    </span>
+    <span class="award-date">Jun 2018</span>
+  </div>
 
-  <p class="edu-details">
-    <strong>Academic Performance:</strong>
-    GPA: <strong>91.72/100</strong>;
-    ranked in the <strong>top 1%</strong> of the major,
-    with an annual GPA above 90 throughout four years
-  </p>
+  <div class="award-entry">
+    <span>
+      Second Prize, National English Competition for College Students (Twice)
+    </span>
+    <span class="award-date">May 2017</span>
+  </div>
 
-  <p class="edu-details">
-    <strong>Professional Qualification:</strong>
-    Financial Risk Manager (FRM)
-  </p>
+  <div class="award-entry">
+    <span>
+      Outstanding Volunteer Service Recognition (University Level)
+    </span>
+    <span class="award-date">May 2017</span>
+  </div>
 
-</div>
-
-
-<!-- Academic Funding -->
-
-<h2 style="margin-top: 65px; margin-bottom: 20px;">
-  Academic Funding
-</h2>
-
-<div class="award-entry">
-  <span>
-    Edinburgh Futures Institute – Research Dissemination Fund
-  </span>
-  <span class="award-date">£1,000</span>
-</div>
-
-<div class="award-entry">
-  <span>
-    Statistical Learning Group Funding
-  </span>
-  <span class="award-date">£950</span>
-</div>
-
-
-<h2 style="margin-top: 65px;">Honours &amp; Awards</h2>
-
-<div class="award-entry">
-  <span><strong>First-Class Honours (Master's Degree)</strong></span>
-  <span class="award-date">Nov 2020</span>
-</div>
-
-<div class="award-entry">
-  <span><strong>Outstanding Graduate Award (University Level)</strong></span>
-  <span class="award-date">May 2020</span>
-</div>
-
-<div class="award-entry">
-  <span>Outstanding Communist Youth League Member (University Level)</span>
-  <span class="award-date">May 2020</span>
-</div>
-
-<div class="award-entry">
-  <span>Special Scholarship for Overseas Study (University Level)</span>
-  <span class="award-date">Aug 2019</span>
-</div>
-
-<div class="award-entry">
-  <span>Outstanding Academic Achievement Award (University Level, Twice)</span>
-  <span class="award-date">Jun 2019</span>
-</div>
-
-<div class="award-entry">
-  <span>Outstanding Student Award (University Level)</span>
-  <span class="award-date">Jun 2018</span>
-</div>
-
-<div class="award-entry">
-  <span>Second Prize, National English Competition for College Students (Twice)</span>
-  <span class="award-date">May 2017</span>
-</div>
-
-<div class="award-entry">
-  <span>Outstanding Volunteer Service Recognition (University Level)</span>
-  <span class="award-date">May 2017</span>
 </div>
