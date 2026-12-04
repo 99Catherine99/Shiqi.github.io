@@ -6,7 +6,7 @@ permalink: /publication/multivariate-graph-pd-lgd/
 date: 2026-12-03
 authors: "Shiqi Fang, Jake Ansell and Zexun Chen"
 status: "Working Paper"
-excerpt: "This paper develops a multivariate graph-structured framework to jointly model mortgage default, loss incidence, and loss severity while capturing spatial, temporal, and cross-outcome dependence. Empirical results show that the three outcomes benefit from different dependence structures, particularly when direct covariate information is limited."
+excerpt: "This paper develops a multivariate graph-structured framework to jointly model mortgage default, loss incidence, and loss severity while capturing spatial, temporal, and cross-outcome dependence. Empirical results show that the three outcomes benefit from different dependence structures, particularly when information is limited."
 figure: "/images/publications/multivariate-graph-framework.png"
 figure_caption: "Fig. 1. Multivariate graph-structured modelling framework. Panels (a)–(d) show the baseline, joint temporal, joint spatial, and additive spatial–temporal models; panel (e) extends the framework with spatio-temporal interactions."
 pdf_public: false
