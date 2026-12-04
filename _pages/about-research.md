@@ -5,6 +5,30 @@ permalink: /about-research/
 author_profile: true
 ---
 
+<div style="
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 12px;
+  margin-bottom: 30px;
+  font-size: 0.92em;
+">
+  <a href="{{ '/files/Shiqi_Fang_CV.pdf' | relative_url }}"
+     target="_blank"
+     rel="noopener noreferrer">
+    📄 English CV (PDF)
+  </a>
+
+  <a href="{{ '/files/Shiqi_Fang_CV_chinese.pdf' | relative_url }}"
+     target="_blank"
+     rel="noopener noreferrer">
+    📄 中文简历 (PDF)
+  </a>
+</div>
+
+
+
+
 ## About Me
 
 I am a PhD researcher at the University of Edinburgh, working at the intersection of Artificial Intelligence (AI), Statistics, Finance, and Banking. My research develops statistical learning and machine learning methods to build models that are predictive, interpretable, reliable, and economically meaningful. Before joining Edinburgh, I worked at the Shantou Youth Research Centre, where I focused on regional economic development in China. I am also a [Financial Risk Manager (FRM)](https://my.garp.org/DigitalBadgeFRM?id=0031W00002C5VrwQAF), a member of the University of Edinburgh's [Centre for Business, Climate Change, and Sustainability (B-CCaS)](https://www.bccas.business-school.ed.ac.uk/members), member of the [Edinburgh Futures Institute (EFI)](https://efi.ed.ac.uk/research/), and the founder of the University's Statistical Learning Group.
