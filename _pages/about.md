@@ -40,6 +40,26 @@ My research follows two complementary lines:
 2. **A critical perspective on the AI era:** rather than focusing solely on efficiency and predictive power, I examine the negative consequences AI may bring—such as opacity and the amplification of social inequality—and develop methods to mitigate these risks.
 
 
+<p style="font-size: 0.92em; line-height: 1.8;">
+  <em>
+    I believe that collaborating with others offers a unique opportunity to understand different ways of thinking and reasoning, an experience that can enrich us for a lifetime. I am deeply committed to exploring my own research interests while remaining curious and open-minded about new fields and perspectives. 
+  </em>
+  <span style="font-style: normal; font-size: 1.2em;"
+        role="img" aria-label="Handshake">🤝✨</span>
+</p>
+
+
+
+<p style="font-size: 0.92em; line-height: 1.8;">
+  <em>
+    I look forward to learning from and collaborating with people from diverse backgrounds, and I warmly welcome opportunities for research collaboration.
+  </em>
+  <span style="font-style: normal; font-size: 1.15em;"
+        role="img" aria-label="Collaboration network">
+    🤝🔗
+  </span>
+</p>
+
 <div style="margin: 18px 0 24px 0;">
   <a href="{{ '/collaboration/' | relative_url }}"
      style="font-weight: 600; text-decoration: none;">
