@@ -1,21 +1,29 @@
 
 {% include base_path %}
 
-<!-- start custom head snippets -->
+<!-- Academicons -->
+<link rel="preload"
+      href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'">
 
-<!-- Support for Academicons -->
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 </noscript>
 
-<!-- Support for Font Awesome -->
-<link rel="preload" href="{{ base_path }}/assets/css/fontawesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<!-- Font Awesome -->
+<link rel="preload"
+      href="{{ base_path }}/assets/css/fontawesome.css"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'">
+
 <noscript>
-  <link rel="stylesheet" href="{{ base_path }}/assets/css/fontawesome.css">
+  <link rel="stylesheet"
+        href="{{ base_path }}/assets/css/fontawesome.css">
 </noscript>
 
-<!-- Favicon -->
+<!-- Favicons -->
 <link rel="apple-touch-icon"
       sizes="180x180"
       href="{{ base_path }}/images/apple-touch-icon-180x180.png"/>
@@ -37,10 +45,219 @@
 <link rel="manifest"
       href="{{ base_path }}/images/manifest.json"/>
 
-<link rel="icon"
-      href="/images/favicon.ico"/>
-
 <meta name="theme-color"
       content="var(--global-bg-color)"/>
 
-<!-- end custom head snippets -->
+
+<style>
+
+/* =========================================
+   SHIQI FANG — TWO-ROW NAVIGATION
+   ========================================= */
+
+/* Masthead sizing */
+
+.shiqi-masthead .masthead__inner-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 9px 28px 10px;
+}
+
+/* Top row: title and dark-mode toggle */
+
+.shiqi-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 34px;
+  margin-bottom: 5px;
+}
+
+.shiqi-site-title {
+  color: inherit !important;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.shiqi-site-title:hover {
+  opacity: 0.75;
+}
+
+.shiqi-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.shiqi-theme-toggle:hover {
+  background: rgba(127,127,127,0.12);
+}
+
+/* Desktop navigation */
+
+.shiqi-desktop-nav {
+  display: block;
+  width: 100%;
+}
+
+.shiqi-nav-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px 9px;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.shiqi-nav-item {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.shiqi-nav-item a {
+  display: block;
+  padding: 10px 5px;
+  color: inherit !important;
+  font-size: 0.77em;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none !important;
+  border-bottom: 2px solid transparent;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.shiqi-nav-item a:hover {
+  background: rgba(127,127,127,0.08);
+  border-bottom-color: #5682a0;
+}
+
+.shiqi-nav-item.is-active a {
+  font-weight: 700;
+  border-bottom-color: currentColor;
+}
+
+/* Mobile navigation is hidden on desktop */
+
+.shiqi-mobile-nav {
+  display: none;
+}
+
+/* =========================================
+   TABLET AND MOBILE
+   ========================================= */
+
+@media screen and (max-width: 850px) {
+
+  .shiqi-masthead .masthead__inner-wrap {
+    padding: 9px 18px;
+  }
+
+  .shiqi-header-top {
+    margin-bottom: 0;
+  }
+
+  .shiqi-desktop-nav {
+    display: none !important;
+  }
+
+  .shiqi-mobile-nav {
+    display: block;
+    margin-top: 4px;
+    width: 100%;
+  }
+
+  .shiqi-mobile-nav summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 4px;
+    color: inherit;
+    font-size: 0.85em;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .shiqi-mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .shiqi-menu-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .shiqi-mobile-nav nav {
+    padding: 4px 0 8px;
+  }
+
+  .shiqi-mobile-nav ul {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shiqi-mobile-nav li {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shiqi-mobile-nav li a {
+    display: block;
+    padding: 10px 12px;
+    color: inherit !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid rgba(127,127,127,0.12);
+    font-size: 0.87em;
+  }
+
+  .shiqi-mobile-nav li a:hover,
+  .shiqi-mobile-nav li a[aria-current="page"] {
+    background: rgba(127,127,127,0.10);
+    font-weight: 600;
+  }
+}
+
+/* Smaller desktop screens */
+
+@media screen and (min-width: 851px)
+       and (max-width: 1050px) {
+
+  .shiqi-masthead .masthead__inner-wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .shiqi-nav-item a {
+    font-size: 0.69em;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+
+</style>
