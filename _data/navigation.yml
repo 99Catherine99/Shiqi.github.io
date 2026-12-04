@@ -7,6 +7,7 @@
 # NOTE that only one of the CV options should be selected, the first is for the
 #      Markdown formatted page while the second is generated using JSON.
 
+
 main:
   - title: "About"
     url: /about-research/
@@ -19,18 +20,15 @@ main:
 
   - title: "Conferences"
     url: /conferences/
-    
-  - title: "Teaching"
-    url: /teaching/    
-    
+
   - title: "Projects"
     url: /projects/
-        
-  - title: "Work Experience"
-    url: /work-experience/
-    
+
+  - title: "Teaching"
+    url: /teaching/
+
   - title: "Skills"
     url: /skills/
 
-    
-
+  - title: "Work Experience"
+    url: /work-experience/
