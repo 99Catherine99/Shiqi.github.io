@@ -7,6 +7,7 @@ author_profile: true
 
 <style>
   .conference-page {
+    margin-top: 12px;
     margin-bottom: 30px;
     font-size: 0.95em;
     line-height: 1.7;
