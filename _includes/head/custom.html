@@ -20,3 +20,41 @@
 <meta name="theme-color" content="var(--global-bg-color)"/>
 
 <!-- end custom head snippets -->
+
+
+<style>
+/* Two-row navigation on desktop */
+@media screen and (min-width: 900px) {
+
+  #site-nav .visible-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100% !important;
+    gap: 2px 0;
+  }
+
+  #site-nav .visible-links > li {
+    display: block !important;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  #site-nav .visible-links > li a {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: 0.92em;
+  }
+
+  #site-nav {
+    width: 100%;
+  }
+
+  .masthead__inner-wrap {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+</style>
+
