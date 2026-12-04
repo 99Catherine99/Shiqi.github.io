@@ -83,14 +83,14 @@ author:
   zhihu            : # Username
 
 # Publication Category - The following the list of publication categories and their headings
-# Publication Category
 publication_category:
   job_market_paper:
-    title: 'Job Market Paper'
+    title: 'AI Risk'
   working_papers:
-    title: 'Working Papers'
+    title: 'Spatio-Temporal Statistical Modelling'
   work_in_progress:
     title: 'Work in Progress'
+
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
