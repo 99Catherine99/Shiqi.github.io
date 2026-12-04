@@ -42,7 +42,7 @@ author:
   orcid            : "https://orcid.org/0009-0007-6227-0347"
   semantic         : # URL
   ssrn             : # URL
-  pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
+  pubmed           : #
   researchgate     : # URL
   scopus           : # URL
   zotero           : # URL
@@ -58,7 +58,7 @@ author:
 
   # Social media
   artstation       : # Username
-  bluesky          : "bsky.app" # Replace this with you Bluesky username
+  bluesky          : # 
   slack_url: "https://app.slack.com/team/U05K890ABAN"
   facebook         : # Username
   flickr           : # Username
