@@ -1,7 +1,7 @@
 ---
 title: "Bias Mitigation under Data Imbalance in Credit Scoring"
 collection: publications
-category: working_papers
+category: job_market_paper
 permalink: /publication/bias-mitigation/
 date: 2026-12-03
 authors: "Shiqi Fang and Ke Bi"
