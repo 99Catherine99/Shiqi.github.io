@@ -1,7 +1,7 @@
 ---
 title: "Profitability and Fairness in Credit Scoring: A Multi-Objective Feature-Selection Framework"
 collection: publications
-category: working_papers
+category: job_market_paper
 permalink: /publication/profitability-fairness-feature-selection/
 date: 2026-12-03
 authors: "Shiqi Fang and Ke Bi"
