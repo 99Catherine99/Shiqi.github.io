@@ -7,9 +7,7 @@ author_profile: true
 
 ## About Me
 
-
-
-I am a PhD researcher at the University of Edinburgh, working at the intersection of Artificial Intelligence (AI), Statistics, Finance, and Banking. My research develops statistical learning and machine learning methods to build models that are predictive, interpretable, reliable, and economically meaningful. Before joining Edinburgh, I worked at the Shantou Youth Research Centre, where I focused on regional economic development in China. I am also a Chartered Financial Risk Manager (FRM).
+I am a PhD researcher at the University of Edinburgh, working at the intersection of Artificial Intelligence (AI), Statistics, Finance, and Banking. My research develops statistical learning and machine learning methods to build models that are predictive, interpretable, reliable, and economically meaningful. Before joining Edinburgh, I worked at the Shantou Youth Research Centre, where I focused on regional economic development in China. I am also a Chartered Financial Risk Manager (FRM), a member of the University of Edinburgh's Centre for Business, Climate Change, and Sustainability, and the founder of the University's Statistical Learning Group.
 
 My research follows two complementary lines:
 
