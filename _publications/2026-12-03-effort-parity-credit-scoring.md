@@ -1,10 +1,10 @@
 ---
-title: "Effort Parity in Algorithmic Credit Scoring: Revealing and Mitigating Masked Inequality"
+title: "Effort-Centric Fairness in Lending Decisions"
 collection: publications
 category: job_market_paper
 permalink: /publication/effort-parity-credit-scoring/
 date: 2026-12-03
-authors: "Shiqi Fang"
+authors: "Shiqi Fang, Zexun Chen and Jake Ansell"
 status: "Major R&R at Management Science (Reject and Resubmit, UTD24)"
 
 excerpt: "This paper develops an effort-centric fairness framework for credit scoring to reveal masked inequality in future credit access. Using mortgage data, it shows that effort-parity regularisation can substantially reduce disparities while making predictive and risk-return trade-offs explicit."
@@ -13,10 +13,10 @@ paperurl: "https://arxiv.org/pdf/2607.28847"
 arxivurl: "https://arxiv.org/abs/2607.28847"
 
 figure1: "/images/publications/effort-parity-fig1.png"
-figure1_caption: "Fig. 1. Trade-off between predictive performance and effort disparity reduction under feature-independent effort parity. The panels show how regularisation strength affects effort disparity reduction and changes in predictive performance."
+figure1_caption: "Fig. 1. Trade-off between predictive performance and effort disparity reduction under feature-independent effort parity."
 
 figure2: "/images/publications/effort-parity-fig2.png"
-figure2_caption: "Fig. 2. Trade-off between predictive performance, profit, and effort disparity reduction under causal effort parity. The panels illustrate fairness improvements and associated changes in model performance across regularisation strengths."
+figure2_caption: "Fig. 2. Trade-off between predictive performance, profit, and effort disparity reduction under causal effort parity."
 
 figure3: "/images/publications/effort-parity-fig3.png"
 figure3_caption: "Fig. 3. Case study of a rejected mortgage applicant and alternative improvement plans. The table illustrates the feature changes required to reach approval under different actionable pathways."
