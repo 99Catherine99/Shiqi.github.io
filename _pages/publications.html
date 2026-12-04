@@ -71,7 +71,29 @@ author_profile: true
 
   <hr />
 
-  {% assign papers = site.publications | where: "category", cat | sort: "date" | reverse %}
+  
+{% assign papers = site.publications | where: "category", cat | sort: "date" | reverse %}
+
+{% if cat == "job_market_paper" %}
+
+  {% assign desired_order = "effort-parity-credit-scoring,dynamic-disparity-monitoring,bias-mitigation,profitability-fairness-feature-selection,peer-induced-fairness" | split: "," %}
+
+  {% assign ordered_papers = "" | split: "," %}
+
+  {% for slug in desired_order %}
+    {% assign target_permalink = "/publication/" | append: slug | append: "/" %}
+
+    {% for paper in site.publications %}
+      {% if paper.permalink == target_permalink %}
+        {% assign ordered_papers = ordered_papers | push: paper %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+
+  {% assign papers = ordered_papers %}
+
+{% endif %}
+
 
   {% for post in papers %}
 
