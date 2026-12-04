@@ -16,5 +16,5 @@ My research follows two complementary lines:
 1. **Advanced statistical and machine learning approaches** to model complex dependence structures, improving predictive accuracy and discrimination in financial settings.
 2. **A critical perspective on the AI era**: rather than focusing solely on efficiency and predictive power, I examine the negative consequences AI may bring—such as opacity and the amplification of social inequality—and develop methods to mitigate these risks.
 
-Together, these lines reflect my broader goal of building AI systems that are not only effective but also trustworthy, explainable, and socially responsible.
+These lines reflect my broader goal of building AI systems that are not only effective but also trustworthy, explainable, and socially responsible.
 
