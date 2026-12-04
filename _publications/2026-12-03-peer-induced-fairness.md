@@ -1,7 +1,7 @@
 ---
 title: "Peer-induced Fairness: A Causal Approach for Algorithmic Fairness Auditing"
 collection: publications
-category: working_papers
+category: job_market_paper
 permalink: /publication/peer-induced-fairness/
 date: 2026-12-03
 authors: "Shiqi Fang, Zexun Chen, and Jake Ansell"
