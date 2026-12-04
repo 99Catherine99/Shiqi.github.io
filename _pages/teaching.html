@@ -1,31 +1,105 @@
+
 ---
 layout: single
-title: ""
+title: "Teaching"
 permalink: /teaching/
 author_profile: true
 ---
 
-<h2>Teaching</h2>
+<style>
+  /* Teaching page layout */
+  .teaching-content {
+    margin-top: 0;
+    padding-top: 0;
+    font-size: 0.95em;
+    line-height: 1.7;
+    color: inherit;
+  }
 
-<p>
-  My teaching experience spans statistical modelling,
-  machine learning, computational tools, and business.
-</p>
+  /* Introduction */
+  .teaching-intro {
+    font-size: 1em;
+    line-height: 1.75;
+    margin: 0 0 20px 0;
+  }
 
+  /* Section titles */
+  .teaching-heading {
+    font-size: 1.08em;
+    font-weight: 700;
+    margin: 22px 0 10px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(128,128,128,0.3);
+    color: inherit;
+  }
 
-<h3>Lectures</h3>
+  /* Course lists */
+  .teaching-list {
+    font-size: 1em;
+    line-height: 1.8;
+    margin: 0 0 18px 0;
+    padding-left: 23px;
+  }
 
+  .teaching-list li {
+    margin-bottom: 6px;
+  }
 
+  .teaching-list strong {
+    font-weight: 600;
+  }
 
-<ul style="font-size: 0.95em; line-height: 1.7; margin-bottom: 30px;">
-  <li><strong>Bayesian Modelling</strong> — <em>Lecturer</em></li>
-  <li><strong>Gaussian Processes</strong> — <em>Lecturer</em></li>
-  <li><strong>Git and Version Control</strong> — <em>Lecturer</em></li>
-</ul>
+  /* Reduce excessive spacing above page content */
+  .page__content > .teaching-content:first-child {
+    margin-top: 0;
+  }
 
-<h3>Teaching Assistantships</h3>
+  @media (max-width: 600px) {
+    .teaching-content {
+      font-size: 0.96em;
+    }
 
-<ul style="line-height: 1.9;">
-  <li><strong>Statistics</strong> — <em>Teaching Assistant</em></li>
-  <li><strong>Business in Edinburgh</strong> — <em>Teaching Assistant</em></li>
-</ul>
+    .teaching-list {
+      padding-left: 20px;
+    }
+  }
+</style>
+
+<div class="teaching-content">
+
+  <p class="teaching-intro">
+    My teaching experience spans statistical modelling,
+    machine learning, computational tools, and business.
+  </p>
+
+  <h2 class="teaching-heading">Lectures</h2>
+
+  <ul class="teaching-list">
+    <li>
+      <strong>Bayesian Modelling</strong>
+      — <em>Lecturer</em>
+    </li>
+    <li>
+      <strong>Gaussian Processes</strong>
+      — <em>Lecturer</em>
+    </li>
+    <li>
+      <strong>Git and Version Control</strong>
+      — <em>Lecturer</em>
+    </li>
+  </ul>
+
+  <h2 class="teaching-heading">Teaching Assistantships</h2>
+
+  <ul class="teaching-list">
+    <li>
+      <strong>Statistics</strong>
+      — <em>Teaching Assistant</em>
+    </li>
+    <li>
+      <strong>Business in Edinburgh</strong>
+      — <em>Teaching Assistant</em>
+    </li>
+  </ul>
+
+</div>
