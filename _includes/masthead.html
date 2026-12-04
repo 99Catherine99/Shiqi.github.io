@@ -1,10 +1,200 @@
 
 {% include base_path %}
 
+<style>
+/* ==========================================
+   SHIQI FANG — STABLE TWO-ROW NAVIGATION
+   ========================================== */
+
+.shiqi-masthead {
+  width: 100%;
+}
+
+.shiqi-masthead .masthead__inner-wrap {
+  display: block !important;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 28px 12px;
+}
+
+/* Top: site name and theme switch */
+
+.shiqi-header-top {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+  margin-bottom: 7px;
+}
+
+.shiqi-site-title {
+  display: inline-block;
+  color: inherit !important;
+  font-size: 0.9em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none !important;
+}
+
+.shiqi-theme-toggle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+/* Desktop navigation: five columns */
+
+.shiqi-masthead .shiqi-desktop-nav {
+  display: block !important;
+  width: 100%;
+}
+
+.shiqi-masthead .shiqi-nav-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 10px;
+  row-gap: 3px;
+  align-items: stretch;
+  width: 100%;
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+.shiqi-masthead .shiqi-nav-item {
+  display: block !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center;
+  list-style: none !important;
+}
+
+.shiqi-masthead .shiqi-nav-item a {
+  display: block !important;
+  padding: 9px 4px;
+  font-size: 0.78em;
+  font-weight: 500;
+  line-height: 1.5;
+  color: inherit !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+
+.shiqi-masthead .shiqi-nav-item a:hover {
+  background: rgba(128, 128, 128, 0.08);
+  border-bottom-color: #608da6;
+}
+
+.shiqi-masthead .shiqi-nav-item.is-active a {
+  font-weight: 700;
+  border-bottom-color: currentColor;
+}
+
+/* Mobile menu: hidden on desktop */
+
+.shiqi-masthead .shiqi-mobile-nav {
+  display: none !important;
+}
+
+/* Tablet / mobile */
+
+@media screen and (max-width: 850px) {
+
+  .shiqi-masthead .masthead__inner-wrap {
+    padding: 10px 16px;
+  }
+
+  .shiqi-masthead .shiqi-desktop-nav {
+    display: none !important;
+  }
+
+  .shiqi-masthead .shiqi-mobile-nav {
+    display: block !important;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .shiqi-mobile-nav summary {
+    display: block;
+    padding: 8px 4px;
+    font-size: 0.88em;
+    font-weight: 600;
+    color: inherit;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .shiqi-mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .shiqi-mobile-nav ul {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  .shiqi-mobile-nav li {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shiqi-mobile-nav li a {
+    display: block;
+    padding: 10px 12px;
+    font-size: 0.88em;
+    color: inherit !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid rgba(128,128,128,0.14);
+  }
+
+  .shiqi-mobile-nav li a:hover,
+  .shiqi-mobile-nav li a[aria-current="page"] {
+    background: rgba(128,128,128,0.09);
+    font-weight: 700;
+  }
+}
+
+/* Compact desktop */
+
+@media screen and (min-width: 851px)
+       and (max-width: 1050px) {
+
+  .shiqi-masthead .masthead__inner-wrap {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .shiqi-masthead .shiqi-nav-item a {
+    font-size: 0.69em;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+</style>
+
 <div class="masthead shiqi-masthead">
   <div class="masthead__inner-wrap">
 
-    <!-- Website title and theme switch -->
+    <!-- Website name and theme switch -->
+
     <div class="shiqi-header-top">
 
       <a class="shiqi-site-title"
@@ -24,7 +214,8 @@
 
     </div>
 
-    <!-- Desktop: all links in two rows -->
+    <!-- Desktop navigation -->
+
     <nav class="shiqi-desktop-nav"
          aria-label="Main navigation">
 
@@ -32,16 +223,18 @@
 
         {% for link in site.data.navigation.main %}
 
-          {% if link.url contains 'http' %}
-            {% assign nav_href = link.url %}
-          {% else %}
+          {% assign nav_href = link.url %}
+
+          {% unless link.url contains '://' %}
             {% assign nav_href = link.url | relative_url %}
-          {% endif %}
+          {% endunless %}
 
-          <li class="shiqi-nav-item
-            {% if page.url == link.url %}is-active{% endif %}">
+          <li class="shiqi-nav-item{% if page.url == link.url %} is-active{% endif %}">
 
-            <a href="{{ nav_href }}">
+            <a href="{{ nav_href }}"
+               {% if page.url == link.url %}
+                 aria-current="page"
+               {% endif %}>
               {{ link.title }}
             </a>
 
@@ -50,28 +243,26 @@
         {% endfor %}
 
       </ul>
-
     </nav>
 
-    <!-- Mobile: expandable menu -->
+    <!-- Mobile navigation -->
+
     <details class="shiqi-mobile-nav">
 
-      <summary aria-label="Open navigation menu">
-        <span class="shiqi-menu-icon">&#9776;</span>
-        Menu
+      <summary>
+        &#9776; Menu
       </summary>
 
       <nav aria-label="Mobile navigation">
-
         <ul>
 
           {% for link in site.data.navigation.main %}
 
-            {% if link.url contains 'http' %}
-              {% assign mobile_href = link.url %}
-            {% else %}
+            {% assign mobile_href = link.url %}
+
+            {% unless link.url contains '://' %}
               {% assign mobile_href = link.url | relative_url %}
-            {% endif %}
+            {% endunless %}
 
             <li>
               <a href="{{ mobile_href }}"
@@ -85,7 +276,6 @@
           {% endfor %}
 
         </ul>
-
       </nav>
 
     </details>
