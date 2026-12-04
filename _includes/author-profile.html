@@ -62,6 +62,33 @@
         </li>
       {% endif %}
 
+      
+    {% if author.wechat %}
+      <li>
+        <i class="fas fa-fw fa-comment-dots icon-pad-right" aria-hidden="true"></i>
+        WeChat: {{ author.wechat | escape }}
+      </li>
+    {% endif %}
+    
+    {% if author.phone_uk %}
+      <li>
+        <a href="tel:{{ author.phone_uk | remove: ' ' }}">
+          <i class="fas fa-fw fa-phone icon-pad-right" aria-hidden="true"></i>
+          UK: {{ author.phone_uk | escape }}
+        </a>
+      </li>
+    {% endif %}
+    
+    {% if author.phone_china %}
+      <li>
+        <a href="tel:{{ author.phone_china | remove: ' ' }}">
+          <i class="fas fa-fw fa-phone icon-pad-right" aria-hidden="true"></i>
+          China: {{ author.phone_china | escape }}
+        </a>
+      </li>
+    {% endif %}
+
+
 
 
       <!-- Font Awesome and Academicons icons / Academic websites -->
