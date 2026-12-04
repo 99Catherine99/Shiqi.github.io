@@ -1,29 +1,94 @@
+
 {% include base_path %}
-<div class="masthead">
+
+<div class="masthead shiqi-masthead">
   <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><span class="navicon"></span></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
-            <a href="{{ base_path }}/">{{ site.title }}</a>
-          </li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-            {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
-              <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
-            </li>
-          {% endfor %}
-          <li id="theme-toggle" class="masthead__menu-item persist tail">
-            <a role="button" aria-labelledby="theme-icon"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></a>
-          </li>
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
+
+    <!-- Website title and theme switch -->
+    <div class="shiqi-header-top">
+
+      <a class="shiqi-site-title"
+         href="{{ '/' | relative_url }}">
+        {{ site.title }}
+      </a>
+
+      <button id="theme-toggle"
+              class="shiqi-theme-toggle"
+              type="button"
+              aria-label="Toggle light and dark mode"
+              title="Toggle theme">
+        <i id="theme-icon"
+           class="fa-solid fa-sun"
+           aria-hidden="true"></i>
+      </button>
+
     </div>
+
+    <!-- Desktop: all links in two rows -->
+    <nav class="shiqi-desktop-nav"
+         aria-label="Main navigation">
+
+      <ul class="shiqi-nav-grid">
+
+        {% for link in site.data.navigation.main %}
+
+          {% if link.url contains 'http' %}
+            {% assign nav_href = link.url %}
+          {% else %}
+            {% assign nav_href = link.url | relative_url %}
+          {% endif %}
+
+          <li class="shiqi-nav-item
+            {% if page.url == link.url %}is-active{% endif %}">
+
+            <a href="{{ nav_href }}">
+              {{ link.title }}
+            </a>
+
+          </li>
+
+        {% endfor %}
+
+      </ul>
+
+    </nav>
+
+    <!-- Mobile: expandable menu -->
+    <details class="shiqi-mobile-nav">
+
+      <summary aria-label="Open navigation menu">
+        <span class="shiqi-menu-icon">&#9776;</span>
+        Menu
+      </summary>
+
+      <nav aria-label="Mobile navigation">
+
+        <ul>
+
+          {% for link in site.data.navigation.main %}
+
+            {% if link.url contains 'http' %}
+              {% assign mobile_href = link.url %}
+            {% else %}
+              {% assign mobile_href = link.url | relative_url %}
+            {% endif %}
+
+            <li>
+              <a href="{{ mobile_href }}"
+                 {% if page.url == link.url %}
+                   aria-current="page"
+                 {% endif %}>
+                {{ link.title }}
+              </a>
+            </li>
+
+          {% endfor %}
+
+        </ul>
+
+      </nav>
+
+    </details>
+
   </div>
 </div>
