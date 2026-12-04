@@ -23,7 +23,7 @@ repository: "99Catherine99/Shiqi.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "profile_white.png"
   author:
   name: "Shiqi Fang"
   bio: "Researcher in Artificial Intelligence, Statistics, and Banking & Finance"
