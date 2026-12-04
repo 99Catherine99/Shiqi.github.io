@@ -24,6 +24,9 @@ main:
   - title: "Projects"
     url: /projects/
 
+  - title: "Collaboration"
+    url: /collaboration/
+
   - title: "Teaching"
     url: /teaching/
 
