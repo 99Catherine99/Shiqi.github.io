@@ -7,11 +7,7 @@ author_profile: true
 
 ## About Me
 
-I am a PhD researcher at the University of Edinburgh, working at the intersection of Artificial Intelligence (AI), Statistics, Finance, and Banking. My research develops statistical learning and machine learning methods to build models that are predictive, interpretable, reliable, and economically meaningful.
-
-Before joining Edinburgh, I worked at the Shantou Youth Research Centre, where I focused on regional economic development in China.
-
-I am also a [Financial Risk Manager (FRM)](https://my.garp.org/DigitalBadgeFRM?id=0031W00002C5VrwQAF), a member of the University of Edinburgh's [Centre for Business, Climate Change, and Sustainability (B-CCaS)](https://www.bccas.business-school.ed.ac.uk/members), associated with the [Edinburgh Futures Institute (EFI)](https://efi.ed.ac.uk/research/), and the founder of the University's Statistical Learning Group.
+I am a PhD researcher at the University of Edinburgh, working at the intersection of Artificial Intelligence (AI), Statistics, Finance, and Banking. My research develops statistical learning and machine learning methods to build models that are predictive, interpretable, reliable, and economically meaningful. Before joining Edinburgh, I worked at the Shantou Youth Research Centre, where I focused on regional economic development in China. I am also a [Financial Risk Manager (FRM)](https://my.garp.org/DigitalBadgeFRM?id=0031W00002C5VrwQAF), a member of the University of Edinburgh's [Centre for Business, Climate Change, and Sustainability (B-CCaS)](https://www.bccas.business-school.ed.ac.uk/members), associated with the [Edinburgh Futures Institute (EFI)](https://efi.ed.ac.uk/research/), and the founder of the University's Statistical Learning Group.
 
 My research follows two complementary lines:
 
@@ -19,6 +15,6 @@ My research follows two complementary lines:
 
 2. **A critical perspective on the AI era:** rather than focusing solely on efficiency and predictive power, I examine the negative consequences AI may bring—such as opacity and the amplification of social inequality—and develop methods to mitigate these risks.
 
-Together, these lines reflect my broader goal of building AI systems that are not only effective but also trustworthy, explainable, and socially responsible.
+These lines reflect my broader goal of building AI systems that are not only effective but also trustworthy, explainable, and socially responsible.
 
 
