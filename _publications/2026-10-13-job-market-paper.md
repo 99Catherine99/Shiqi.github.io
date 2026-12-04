@@ -1,7 +1,7 @@
 ---
 title: "Discrete-Time Survival Modelling with Dynamic Industrial Graphs for Mortgage Credit Risk"
 collection: publications
-category: working_paper
+category: working_papers
 permalink: /publication/job-market-paper/
 excerpt: "A Bayesian discrete-time survival model with dynamic industrial graphs for mortgage default risk."
 date: 2026-10-13
