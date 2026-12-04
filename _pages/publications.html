@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "Publications"
+title: "Research"
 permalink: /publications/
 author_profile: true
 ---
@@ -13,9 +13,9 @@ author_profile: true
 
   {% case cat %}
     {% when "job_market_paper" %}
-      <h2>Job Market Paper</h2>
+      <h2>Risk of AI</h2>
     {% when "working_papers" %}
-      <h2>Working Papers</h2>
+      <h2>Spatio-Temporal Statistical Modelling</h2>
     {% when "work_in_progress" %}
       <h2>Work in Progress</h2>
   {% endcase %}
@@ -292,8 +292,6 @@ author_profile: true
 
       </div>
 
-    
-    
     {% elsif post.permalink == "/publication/bias-mitigation/" or post.permalink == "/publication/bias-mitigation" %}
 
       <!-- BIAS MITIGATION WORKING PAPER -->
@@ -363,7 +361,7 @@ author_profile: true
 
       </div>
 
-        {% elsif post.permalink == "/publication/effort-parity-credit-scoring/" or post.permalink == "/publication/effort-parity-credit-scoring" %}
+    {% elsif post.permalink == "/publication/effort-parity-credit-scoring/" or post.permalink == "/publication/effort-parity-credit-scoring" %}
 
       <!-- EFFORT PARITY PAPER -->
       <div style="margin-bottom: 45px;">
@@ -461,7 +459,7 @@ author_profile: true
         </div>
 
       </div>
-    
+
     {% elsif post.permalink == "/publication/profitability-fairness-feature-selection/" or post.permalink == "/publication/profitability-fairness-feature-selection" %}
 
       <!-- PROFITABILITY AND FAIRNESS WORKING PAPER -->
@@ -535,8 +533,8 @@ author_profile: true
         {% endif %}
 
       </div>
-    
-        {% elsif post.permalink == "/publication/peer-induced-fairness/" or post.permalink == "/publication/peer-induced-fairness" %}
+
+    {% elsif post.permalink == "/publication/peer-induced-fairness/" or post.permalink == "/publication/peer-induced-fairness" %}
 
       <!-- PEER-INDUCED FAIRNESS WORKING PAPER -->
       <div style="margin-bottom: 45px;">
@@ -653,7 +651,6 @@ author_profile: true
           </div>
         {% endif %}
       </div>
-
 
     {% else %}
 
