@@ -5,281 +5,415 @@ permalink: /collaboration/
 author_profile: true
 ---
 
-<h1>Collaboration Network</h1>
+<style>
+  .collab-intro {
+    font-size: 0.93em;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
 
-<p style="font-size: 0.95em; line-height: 1.7; margin-bottom: 20px;">
-This network visualises my research collaborations across
-<strong>artificial intelligence, algorithmic fairness, statistical modelling,
-banking and finance, regional policy research, and academic service</strong>.
-Node colours represent broad collaboration themes, and links indicate
-co-authorship, research collaboration, or academic service connections.
+  .collab-container {
+    position: relative;
+    width: 100%;
+    height: 650px;
+    border: 1px solid #dfe5eb;
+    border-radius: 10px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  #collaboration-network {
+    width: 100%;
+    height: 100%;
+  }
+
+  .collab-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 12px 0;
+  }
+
+  .collab-button {
+    background: #ffffff;
+    border: 1px solid #cbd5df;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-size: 0.82em;
+    cursor: pointer;
+    color: #344054;
+  }
+
+  .collab-button:hover {
+    background: #f2f6fa;
+  }
+
+  .collab-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-size: 0.8em;
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+
+  .collab-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .collab-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  #collab-error {
+    display: none;
+    color: #a52a2a;
+    padding: 18px;
+    font-size: 0.88em;
+  }
+
+  @media (max-width: 600px) {
+    .collab-container {
+      height: 500px;
+    }
+  }
+</style>
+
+<p class="collab-intro">
+  This interactive network visualises my academic
+  collaborations across artificial intelligence,
+  algorithmic fairness, statistical modelling,
+  banking and finance, regional policy research,
+  and academic service.
+  Node colours represent collaboration themes.
+  Hover over a node to explore its connections,
+  or drag nodes to rearrange the network.
 </p>
 
-<div id="collaboration-network"
-     style="width: 100%; height: 700px; border: 1px solid #e5e5e5; border-radius: 8px; margin-top: 20px;">
+<div class="collab-toolbar">
+  <button
+    id="collab-reset"
+    class="collab-button"
+    type="button">
+    Reset View
+  </button>
 </div>
 
-<div style="margin-top: 18px; font-size: 0.9em; line-height: 1.7;">
-  <strong>Legend:</strong><br>
-  <span style="color:#2b6cb0;">●</span> AI, Fairness & Explainability<br>
-  <span style="color:#2f855a;">●</span> Spatio-Temporal Statistics & Risk Modelling<br>
-  <span style="color:#dd6b20;">●</span> Regional Economic & Policy Research<br>
-  <span style="color:#6b46c1;">●</span> Academic Service & Research Community
+<div class="collab-container">
+  <div id="collaboration-network"></div>
+  <div id="collab-error"></div>
 </div>
 
-<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<div class="collab-legend">
+  <span>
+    <i class="collab-dot"
+       style="background:#b55252"></i>
+    Shiqi Fang
+  </span>
+  <span>
+    <i class="collab-dot"
+       style="background:#3478b8"></i>
+    AI & Algorithmic Fairness
+  </span>
+  <span>
+    <i class="collab-dot"
+       style="background:#32886b"></i>
+    Statistical & Financial Risk Research
+  </span>
+  <span>
+    <i class="collab-dot"
+       style="background:#d18a36"></i>
+    Regional Policy Research
+  </span>
+  <span>
+    <i class="collab-dot"
+       style="background:#8261a8"></i>
+    Academic Service & Community
+  </span>
+</div>
 
 <script>
-  const nodes = new vis.DataSet([
-    {
-      id: 1,
-      label: "Shiqi Fang",
-      title: "Shiqi Fang<br>University of Edinburgh<br>AI, Statistics, Banking & Finance",
-      color: "#c53030",
-      shape: "dot",
-      size: 30,
-      font: { size: 20, face: "Arial", bold: true }
-    },
+(function () {
+  "use strict";
 
-    // AI / Fairness
-    {
-      id: 2,
-      label: "Ke Bi",
-      title: "Ke Bi<br>Research collaboration<br>Fairness in credit scoring",
-      color: "#2b6cb0",
-      shape: "dot",
-      size: 18
-    },
-    {
-      id: 3,
-      label: "Zexun Chen",
-      title: "Zexun Chen<br>Research collaboration<br>Fairness, peer auditing, community building",
-      color: "#2b6cb0",
-      shape: "dot",
-      size: 18
-    },
-    {
-      id: 4,
-      label: "Jake Ansell",
-      title: "Jake Ansell<br>Research collaboration<br>Effort-centric fairness",
-      color: "#2b6cb0",
-      shape: "dot",
-      size: 16
-    },
-    {
-      id: 5,
-      label: "Galina Andreeva",
-      title: "Galina Andreeva<br>Research & editorial collaboration",
-      color: "#2b6cb0",
-      shape: "dot",
-      size: 18
-    },
-    {
-      id: 6,
-      label: "Stefan Lessmann",
-      title: "Stefan Lessmann<br>Algorithmic fairness and feature selection",
-      color: "#2b6cb0",
-      shape: "dot",
-      size: 16
-    },
+  var network = null;
 
-    // Spatio-temporal
-    {
-      id: 7,
-      label: "Mortgage Risk Research",
-      title: "Spatio-temporal modelling and graph-structured risk modelling",
-      color: "#2f855a",
-      shape: "box",
-      size: 20
-    },
-
-    // Regional / policy
-    {
-      id: 8,
-      label: "Xiao Yang",
-      title: "Regional economic and financial development research",
-      color: "#dd6b20",
-      shape: "dot",
-      size: 16
-    },
-    {
-      id: 9,
-      label: "Xiaoling Zheng",
-      title: "Industry-major matching research",
-      color: "#dd6b20",
-      shape: "dot",
-      size: 16
-    },
-    {
-      id: 10,
-      label: "Shumin Tang",
-      title: "Industry-major matching research",
-      color: "#dd6b20",
-      shape: "dot",
-      size: 14
-    },
-    {
-      id: 11,
-      label: "Huan Liu",
-      title: "Industry-major matching research",
-      color: "#dd6b20",
-      shape: "dot",
-      size: 14
-    },
-    {
-      id: 12,
-      label: "Qian Liu",
-      title: "Industry-major matching research",
-      color: "#dd6b20",
-      shape: "dot",
-      size: 14
-    },
-    {
-      id: 13,
-      label: "Siyi Li",
-      title: "Industry-major matching research",
-      color: "#dd6b20",
-      shape: "dot",
-      size: 14
-    },
-
-    // Academic service / community
-    {
-      id: 14,
-      label: "Jonathan Crook",
-      title: "Editorial collaboration",
-      color: "#6b46c1",
-      shape: "dot",
-      size: 15
-    },
-    {
-      id: 15,
-      label: "Anthony Bellotti",
-      title: "Editorial collaboration",
-      color: "#6b46c1",
-      shape: "dot",
-      size: 15
-    },
-    {
-      id: 16,
-      label: "Alan Forrest",
-      title: "Editorial collaboration",
-      color: "#6b46c1",
-      shape: "dot",
-      size: 15
-    },
-    {
-      id: 17,
-      label: "Christophe Mues",
-      title: "Editorial collaboration",
-      color: "#6b46c1",
-      shape: "dot",
-      size: 15
-    },
-    {
-      id: 18,
-      label: "Nadine Salkeld",
-      title: "Editorial collaboration",
-      color: "#6b46c1",
-      shape: "dot",
-      size: 15
-    },
-    {
-      id: 19,
-      label: "Heqing Shi",
-      title: "Statistical Learning Group",
-      color: "#6b46c1",
-      shape: "dot",
-      size: 14
-    },
-    {
-      id: 20,
-      label: "Yifan Qi",
-      title: "Statistical Learning Group",
-      color: "#6b46c1",
-      shape: "dot",
-      size: 14
-    },
-    {
-      id: 21,
-      label: "Chenyang Guo",
-      title: "Statistical Learning Group",
-      color: "#6b46c1",
-      shape: "dot",
-      size: 14
-    },
-    {
-      id: 22,
-      label: "Yizhuo Hu",
-      title: "Statistical Learning Group",
-      color: "#6b46c1",
-      shape: "dot",
-      size: 14
-    }
-  ]);
-
-  const edges = new vis.DataSet([
-    { from: 1, to: 2, width: 3, title: "Collaboration" },
-    { from: 1, to: 3, width: 3, title: "Collaboration" },
-    { from: 1, to: 4, width: 2, title: "Collaboration" },
-    { from: 1, to: 5, width: 3, title: "Collaboration" },
-    { from: 1, to: 6, width: 2, title: "Collaboration" },
-
-    { from: 1, to: 7, width: 4, title: "Research theme" },
-
-    { from: 1, to: 8, width: 2, title: "Regional research" },
-    { from: 1, to: 9, width: 2, title: "Regional research" },
-    { from: 1, to: 10, width: 1, title: "Regional research" },
-    { from: 1, to: 11, width: 1, title: "Regional research" },
-    { from: 1, to: 12, width: 1, title: "Regional research" },
-    { from: 1, to: 13, width: 1, title: "Regional research" },
-
-    { from: 1, to: 14, width: 2, title: "Editorial service" },
-    { from: 1, to: 15, width: 2, title: "Editorial service" },
-    { from: 1, to: 16, width: 2, title: "Editorial service" },
-    { from: 1, to: 17, width: 2, title: "Editorial service" },
-    { from: 1, to: 18, width: 2, title: "Editorial service" },
-
-    { from: 1, to: 19, width: 2, title: "Statistical Learning Group" },
-    { from: 1, to: 20, width: 2, title: "Statistical Learning Group" },
-    { from: 1, to: 21, width: 2, title: "Statistical Learning Group" },
-    { from: 1, to: 22, width: 2, title: "Statistical Learning Group" }
-  ]);
-
-  const container = document.getElementById("collaboration-network");
-  const data = { nodes: nodes, edges: edges };
-
-  const options = {
-    nodes: {
-      borderWidth: 1,
-      shadow: true,
-      font: {
-        face: "Arial",
-        size: 14
-      }
-    },
-    edges: {
-      color: {
-        color: "#b0b0b0",
-        highlight: "#666"
-      },
-      smooth: {
-        type: "dynamic"
-      }
-    },
-    physics: {
-      stabilization: false,
-      barnesHut: {
-        gravitationalConstant: -3500,
-        springLength: 140,
-        springConstant: 0.04
-      }
-    },
-    interaction: {
-      hover: true,
-      tooltipDelay: 120
-    }
+  var colors = {
+    central: "#b55252",
+    ai: "#3478b8",
+    statistics: "#32886b",
+    policy: "#d18a36",
+    service: "#8261a8"
   };
 
-  new vis.Network(container, data, options);
+  function person(id, name, group, x, y, detail) {
+    return {
+      id: id,
+      label: name,
+      x: x,
+      y: y,
+      group: group,
+      title: name + "\n" + detail,
+      shape: "dot",
+      size: group === "central" ? 25 : 13,
+      fixed: false
+    };
+  }
+
+  var nodeData = [
+    person(1, "Shiqi Fang",
+      "central", 0, 0,
+      "University of Edinburgh"),
+
+    person(2, "Ke Bi",
+      "ai", -140, -130,
+      "Credit scoring and algorithmic fairness"),
+
+    person(3, "Zexun Chen",
+      "ai", -70, -210,
+      "Effort-centric fairness and peer auditing"),
+
+    person(4, "Jake Ansell",
+      "ai", 50, -210,
+      "Fairness research and credit risk"),
+
+    person(5, "Galina Andreeva",
+      "ai", 155, -140,
+      "Research and academic collaboration"),
+
+    person(6, "Stefan Lessmann",
+      "ai", 240, -65,
+      "Algorithmic fairness and feature selection"),
+
+    person(7, "Mortgage Risk",
+      "statistics", 235, 65,
+      "Statistical and graph-based risk modelling"),
+
+    person(8, "Xiao Yang",
+      "policy", 170, 165,
+      "Regional economic research reports"),
+
+    person(9, "Xiaoling Zheng",
+      "policy", 70, 230,
+      "Industry and education matching research"),
+
+    person(10, "Shumin Tang",
+      "policy", 180, 250,
+      "Industry and education matching research"),
+
+    person(11, "Huan Liu",
+      "policy", 270, 175,
+      "Industry and education matching research"),
+
+    person(12, "Qian Liu",
+      "policy", 280, 270,
+      "Industry and education matching research"),
+
+    person(13, "Siyi Li",
+      "policy", 40, 310,
+      "Industry and education matching research"),
+
+    person(14, "Jonathan Crook",
+      "service", -70, 205,
+      "Academic editorial collaboration"),
+
+    person(15, "Anthony Bellotti",
+      "service", -170, 145,
+      "Academic editorial collaboration"),
+
+    person(16, "Alan Forrest",
+      "service", -250, 65,
+      "Academic editorial collaboration"),
+
+    person(17, "Christophe Mues",
+      "service", -255, -35,
+      "Academic editorial collaboration"),
+
+    person(18, "Nadine Salkeld",
+      "service", -245, -125,
+      "Academic editorial collaboration"),
+
+    person(19, "Heqing Shi",
+      "service", -120, 290,
+      "Statistical Learning Group"),
+
+    person(20, "Yifan Qi",
+      "service", -230, 245,
+      "Statistical Learning Group"),
+
+    person(21, "Chenyang Guo",
+      "service", -330, 155,
+      "Statistical Learning Group"),
+
+    person(22, "Yizhuo Hu",
+      "service", -325, -180,
+      "Statistical Learning Group")
+  ];
+
+  var edgeData = [];
+
+  for (var i = 2; i <= 22; i++) {
+    edgeData.push({
+      from: 1,
+      to: i,
+      width: i <= 6 ? 2 : 1.2
+    });
+  }
+
+  // Shared research outputs
+  edgeData.push(
+    { from: 3, to: 4, dashes: true },
+    { from: 2, to: 7, dashes: true },
+    { from: 8, to: 9, dashes: true }
+  );
+
+  function initNetwork() {
+    var container =
+      document.getElementById("collaboration-network");
+
+    if (!container || !window.vis ||
+        !window.vis.Network || !window.vis.DataSet) {
+      showError("The network library could not be loaded.");
+      return;
+    }
+
+    var nodes = new vis.DataSet(nodeData);
+    var edges = new vis.DataSet(edgeData);
+
+    var options = {
+      autoResize: true,
+
+      groups: {
+        central: {
+          color: colors.central,
+          font: { size: 18, bold: true }
+        },
+        ai: {
+          color: colors.ai
+        },
+        statistics: {
+          color: colors.statistics
+        },
+        policy: {
+          color: colors.policy
+        },
+        service: {
+          color: colors.service
+        }
+      },
+
+      nodes: {
+        shape: "dot",
+        borderWidth: 1,
+        font: {
+          face: "Arial",
+          size: 13,
+          color: "#343b45"
+        },
+        shadow: false
+      },
+
+      edges: {
+        color: {
+          color: "#c6ced7",
+          highlight: "#63778a",
+          hover: "#63778a"
+        },
+        smooth: false,
+        selectionWidth: 2
+      },
+
+      physics: {
+        enabled: false
+      },
+
+      interaction: {
+        hover: true,
+        tooltipDelay: 150,
+        dragNodes: true,
+        dragView: true,
+        zoomView: true,
+        navigationButtons: true
+      }
+    };
+
+    network = new vis.Network(
+      container,
+      { nodes: nodes, edges: edges },
+      options
+    );
+
+    function fitNetwork() {
+      if (!network) return;
+      network.redraw();
+      network.fit({
+        animation: false
+      });
+    }
+
+    network.once("afterDrawing", function () {
+      fitNetwork();
+    });
+
+    document
+      .getElementById("collab-reset")
+      .addEventListener("click", fitNetwork);
+
+    window.addEventListener("resize", fitNetwork);
+  }
+
+  function showError(message) {
+    var error = document.getElementById("collab-error");
+    if (error) {
+      error.style.display = "block";
+      error.textContent = message;
+    }
+  }
+
+  function loadNetworkLibrary() {
+    if (window.vis && window.vis.Network) {
+      initNetwork();
+      return;
+    }
+
+    var script = document.createElement("script");
+
+    script.src =
+      "https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js";
+
+    script.onload = initNetwork;
+
+    script.onerror = function () {
+      var fallback = document.createElement("script");
+
+      fallback.src =
+        "https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js";
+
+      fallback.onload = initNetwork;
+
+      fallback.onerror = function () {
+        showError(
+          "Unable to load the network visualisation library. Please check the browser console or network connection."
+        );
+      };
+
+      document.head.appendChild(fallback);
+    };
+
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      loadNetworkLibrary
+    );
+  } else {
+    loadNetworkLibrary();
+  }
+})();
 </script>
