@@ -31,7 +31,7 @@ author_profile: true
 - **Invited Speaker**: **20th International Joint Conference on Computational and Financial Econometrics and Computational and Methodological Statistics (CFE-CMStatistics 2026)** — Accepted & Present
 
 - **Invited Speaker**: **Royal Statistical Society (RSS), Edinburgh Local Group** — Accepted & Present
-- 
+  
 - **American Economic Association (AEA) Annual Meeting 2026** — Accepted & Present
 
 - **19th Credit Scoring and Credit Control Conference (2025)** — Accepted & Present
