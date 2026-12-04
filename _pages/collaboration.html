@@ -6,414 +6,366 @@ author_profile: true
 ---
 
 <style>
-  .collab-intro {
-    font-size: 0.93em;
-    line-height: 1.7;
-    margin-bottom: 18px;
-  }
+.collab-intro {
+  font-size: .92em;
+  line-height: 1.75;
+  margin-bottom: 22px;
+}
 
-  .collab-container {
-    position: relative;
-    width: 100%;
-    height: 650px;
-    border: 1px solid #dfe5eb;
-    border-radius: 10px;
-    background: #ffffff;
-    overflow: hidden;
-  }
+.collab-visual {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
 
-  #collaboration-network {
-    width: 100%;
-    height: 100%;
-  }
+.collab-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
-  .collab-toolbar {
-    display: flex;
-    justify-content: flex-end;
-    margin: 12px 0;
-  }
+.collab-visual .cluster {
+  fill: #f8fafc;
+  stroke: #e5e9ee;
+  stroke-width: 1.5;
+}
 
-  .collab-button {
-    background: #ffffff;
-    border: 1px solid #cbd5df;
-    border-radius: 5px;
-    padding: 7px 14px;
-    font-size: 0.82em;
-    cursor: pointer;
-    color: #344054;
-  }
+.collab-visual .connection {
+  fill: none;
+  stroke: #cbd5e1;
+  stroke-width: 2;
+}
 
-  .collab-button:hover {
-    background: #f2f6fa;
-  }
+.collab-visual .person rect {
+  fill: white;
+  stroke: #d7e0e9;
+  stroke-width: 1.4;
+}
 
-  .collab-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-    font-size: 0.8em;
-    margin-top: 18px;
-    line-height: 1.5;
-  }
+.collab-visual .person text {
+  fill: #354052;
+  font-size: 17px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-family: Arial, sans-serif;
+}
 
-  .collab-legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+.collab-visual .person:hover rect {
+  fill: #e8f2fa;
+  stroke: #477ea8;
+  stroke-width: 2;
+}
 
-  .collab-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    display: inline-block;
-  }
+.collab-visual .group-title {
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: #ffffff;
+}
 
-  #collab-error {
-    display: none;
-    color: #a52a2a;
-    padding: 18px;
-    font-size: 0.88em;
-  }
+.collab-visual .hub-label {
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: #ffffff;
+}
 
-  @media (max-width: 600px) {
-    .collab-container {
-      height: 500px;
-    }
-  }
+.collab-visual .central-label {
+  font-family: Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: #ffffff;
+}
+
+.collab-note {
+  margin-top: 15px;
+  font-size: .78em;
+  color: #586575;
+  line-height: 1.7;
+}
 </style>
 
 <p class="collab-intro">
-  This interactive network visualises my academic
-  collaborations across artificial intelligence,
-  algorithmic fairness, statistical modelling,
-  banking and finance, regional policy research,
-  and academic service.
-  Node colours represent collaboration themes.
-  Hover over a node to explore its connections,
-  or drag nodes to rearrange the network.
+My academic collaboration network spans artificial
+intelligence and algorithmic fairness, regional economic
+research, academic editorial activities, and research
+community building. The visualisation connects collaborators
+through their respective research and academic activities.
+Hover over individual names to explore their connections.
 </p>
 
-<div class="collab-toolbar">
-  <button
-    id="collab-reset"
-    class="collab-button"
-    type="button">
-    Reset View
-  </button>
+<div class="collab-visual">
+
+<svg viewBox="0 0 1200 840"
+     xmlns="http://www.w3.org/2000/svg"
+     role="img"
+     aria-label="Shiqi Fang academic collaboration network">
+
+<!-- Cluster backgrounds -->
+<rect class="cluster" x="20" y="20"
+      width="525" height="320" rx="18"/>
+
+<rect class="cluster" x="655" y="20"
+      width="525" height="320" rx="18"/>
+
+<rect class="cluster" x="20" y="490"
+      width="525" height="330" rx="18"/>
+
+<rect class="cluster" x="655" y="490"
+      width="525" height="330" rx="18"/>
+
+<!-- Main connections -->
+<g class="connection">
+  <path d="M600 410 L260 96"/>
+  <path d="M600 410 L920 96"/>
+  <path d="M600 410 L260 565"/>
+  <path d="M600 410 L920 565"/>
+</g>
+
+<!-- Internal network connections -->
+<g class="connection">
+  <!-- AI -->
+  <path d="M260 96 L135 175"/>
+  <path d="M260 96 L385 175"/>
+  <path d="M260 96 L135 237"/>
+  <path d="M260 96 L385 237"/>
+  <path d="M260 96 L260 299"/>
+
+  <!-- Policy research -->
+  <path d="M920 96 L770 175"/>
+  <path d="M920 96 L1050 175"/>
+  <path d="M920 96 L770 237"/>
+  <path d="M920 96 L1050 237"/>
+  <path d="M920 96 L770 299"/>
+  <path d="M920 96 L1050 299"/>
+
+  <!-- Editorial collaboration -->
+  <path d="M260 565 L135 640"/>
+  <path d="M260 565 L385 640"/>
+  <path d="M260 565 L135 710"/>
+  <path d="M260 565 L385 710"/>
+  <path d="M260 565 L260 780"/>
+
+  <!-- Research community -->
+  <path d="M920 565 L785 660"/>
+  <path d="M920 565 L1040 660"/>
+  <path d="M920 565 L785 740"/>
+  <path d="M920 565 L1040 740"/>
+</g>
+
+<!-- Cluster title nodes -->
+
+<rect x="103" y="68" width="314"
+      height="56" rx="28" fill="#3478b8"/>
+<text class="group-title" x="260" y="101">
+  AI &amp; Fairness
+</text>
+
+<rect x="747" y="68" width="346"
+      height="56" rx="28" fill="#d18a36"/>
+<text class="group-title" x="920" y="101">
+  Regional Policy Research
+</text>
+
+<rect x="95" y="537" width="330"
+      height="56" rx="28" fill="#8261a8"/>
+<text class="group-title" x="260" y="570">
+  Editorial Collaboration
+</text>
+
+<rect x="751" y="537" width="338"
+      height="56" rx="28" fill="#32886b"/>
+<text class="group-title" x="920" y="570">
+  Research Community
+</text>
+
+<!-- Central researcher -->
+<circle cx="600" cy="410" r="103"
+        fill="#ffffff"
+        stroke="#e2e8f0"
+        stroke-width="3"/>
+
+<circle cx="600" cy="410" r="88"
+        fill="#b55252"/>
+
+<text class="central-label" x="600" y="408">
+  Shiqi Fang
+</text>
+
+<text x="600" y="438"
+      font-family="Arial, sans-serif"
+      font-size="15"
+      text-anchor="middle"
+      fill="#ffffff">
+  University of Edinburgh
+</text>
+
+<!-- AI and Fairness -->
+
+<a href="https://www.business-school.ed.ac.uk/staff/zexun-chen"
+   target="_blank">
+<g class="person" transform="translate(135 175)">
+  <title>Zexun Chen — Algorithmic fairness and research collaboration</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Zexun Chen</text>
+</g>
+</a>
+
+<g class="person" transform="translate(385 175)">
+  <title>Jake Ansell — Effort-centric fairness and credit risk</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Jake Ansell</text>
+</g>
+
+<a href="https://www.business-school.ed.ac.uk/staff/galina-andreeva"
+   target="_blank">
+<g class="person" transform="translate(135 237)">
+  <title>Galina Andreeva — Research collaboration</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Galina Andreeva</text>
+</g>
+</a>
+
+<a href="https://fis.hu-berlin.de/converis/portal/detail/Person/400272392"
+   target="_blank">
+<g class="person" transform="translate(385 237)">
+  <title>Stefan Lessmann — Algorithmic fairness and feature selection</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Stefan Lessmann</text>
+</g>
+</a>
+
+<g class="person" transform="translate(260 299)">
+  <title>Ke Bi — Fair credit scoring and risk modelling</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Ke Bi</text>
+</g>
+
+<!-- Regional Policy Research -->
+
+<g class="person" transform="translate(770 175)">
+  <title>Xiao Yang — Regional economic development research</title>
+  <rect x="-95" y="-23" width="190" height="46" rx="23"/>
+  <text>Xiao Yang</text>
+</g>
+
+<g class="person" transform="translate(1050 175)">
+  <title>Xiaoling Zheng — Industry and education matching</title>
+  <rect x="-105" y="-23" width="210" height="46" rx="23"/>
+  <text>Xiaoling Zheng</text>
+</g>
+
+<g class="person" transform="translate(770 237)">
+  <title>Shumin Tang — Industry and education matching</title>
+  <rect x="-95" y="-23" width="190" height="46" rx="23"/>
+  <text>Shumin Tang</text>
+</g>
+
+<g class="person" transform="translate(1050 237)">
+  <title>Huan Liu — Industry and education matching</title>
+  <rect x="-105" y="-23" width="210" height="46" rx="23"/>
+  <text>Huan Liu</text>
+</g>
+
+<g class="person" transform="translate(770 299)">
+  <title>Qian Liu — Industry and education matching</title>
+  <rect x="-95" y="-23" width="190" height="46" rx="23"/>
+  <text>Qian Liu</text>
+</g>
+
+<g class="person" transform="translate(1050 299)">
+  <title>Siyi Li — Industry and education matching</title>
+  <rect x="-105" y="-23" width="210" height="46" rx="23"/>
+  <text>Siyi Li</text>
+</g>
+
+<!-- Editorial Collaboration -->
+
+<a href="https://www.business-school.ed.ac.uk/staff/jonathan-crook"
+   target="_blank">
+<g class="person" transform="translate(135 640)">
+  <title>Jonathan Crook — Academic editorial collaboration</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Jonathan Crook</text>
+</g>
+</a>
+
+<a href="https://www.nottingham.edu.cn/en/science-engineering/people/inspiring-people/anthony-bellotti.aspx"
+   target="_blank">
+<g class="person" transform="translate(385 640)">
+  <title>Anthony Bellotti — Academic editorial collaboration</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Anthony Bellotti</text>
+</g>
+</a>
+
+<a href="https://crc.business-school.ed.ac.uk/about/members/alan-forrest"
+   target="_blank">
+<g class="person" transform="translate(135 710)">
+  <title>Alan Forrest — Academic editorial collaboration</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Alan Forrest</text>
+</g>
+</a>
+
+<a href="https://www.southampton.ac.uk/people/5wzzz9/professor-christophe-mues"
+   target="_blank">
+<g class="person" transform="translate(385 710)">
+  <title>Christophe Mues — Academic editorial collaboration</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Christophe Mues</text>
+</g>
+</a>
+
+<a href="https://www.crc.business-school.ed.ac.uk/news/new-centre-manager-nadine-salkeld"
+   target="_blank">
+<g class="person" transform="translate(260 780)">
+  <title>Nadine Salkeld — Academic editorial collaboration</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Nadine Salkeld</text>
+</g>
+</a>
+
+<!-- Research Community -->
+
+<g class="person" transform="translate(785 660)">
+  <title>Heqing Shi — Statistical Learning Group</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Heqing Shi</text>
+</g>
+
+<g class="person" transform="translate(1040 660)">
+  <title>Yifan Qi — Statistical Learning Group</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Yifan Qi</text>
+</g>
+
+<g class="person" transform="translate(785 740)">
+  <title>Chenyang Guo — Statistical Learning Group</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Chenyang Guo</text>
+</g>
+
+<g class="person" transform="translate(1040 740)">
+  <title>Yizhuo Hu — Statistical Learning Group</title>
+  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
+  <text>Yizhuo Hu</text>
+</g>
+
+</svg>
 </div>
 
-<div class="collab-container">
-  <div id="collaboration-network"></div>
-  <div id="collab-error"></div>
-</div>
-
-<div class="collab-legend">
-  <span>
-    <i class="collab-dot"
-       style="background:#b55252"></i>
-    Shiqi Fang
-  </span>
-  <span>
-    <i class="collab-dot"
-       style="background:#3478b8"></i>
-    AI & Algorithmic Fairness
-  </span>
-  <span>
-    <i class="collab-dot"
-       style="background:#32886b"></i>
-    Statistical & Financial Risk Research
-  </span>
-  <span>
-    <i class="collab-dot"
-       style="background:#d18a36"></i>
-    Regional Policy Research
-  </span>
-  <span>
-    <i class="collab-dot"
-       style="background:#8261a8"></i>
-    Academic Service & Community
-  </span>
-</div>
-
-<script>
-(function () {
-  "use strict";
-
-  var network = null;
-
-  var colors = {
-    central: "#b55252",
-    ai: "#3478b8",
-    statistics: "#32886b",
-    policy: "#d18a36",
-    service: "#8261a8"
-  };
-
-  function person(id, name, group, x, y, detail) {
-    return {
-      id: id,
-      label: name,
-      x: x,
-      y: y,
-      group: group,
-      title: name + "\n" + detail,
-      shape: "dot",
-      size: group === "central" ? 25 : 13,
-      fixed: false
-    };
-  }
-
-  var nodeData = [
-    person(1, "Shiqi Fang",
-      "central", 0, 0,
-      "University of Edinburgh"),
-
-    person(2, "Ke Bi",
-      "ai", -140, -130,
-      "Credit scoring and algorithmic fairness"),
-
-    person(3, "Zexun Chen",
-      "ai", -70, -210,
-      "Effort-centric fairness and peer auditing"),
-
-    person(4, "Jake Ansell",
-      "ai", 50, -210,
-      "Fairness research and credit risk"),
-
-    person(5, "Galina Andreeva",
-      "ai", 155, -140,
-      "Research and academic collaboration"),
-
-    person(6, "Stefan Lessmann",
-      "ai", 240, -65,
-      "Algorithmic fairness and feature selection"),
-
-    person(7, "Mortgage Risk",
-      "statistics", 235, 65,
-      "Statistical and graph-based risk modelling"),
-
-    person(8, "Xiao Yang",
-      "policy", 170, 165,
-      "Regional economic research reports"),
-
-    person(9, "Xiaoling Zheng",
-      "policy", 70, 230,
-      "Industry and education matching research"),
-
-    person(10, "Shumin Tang",
-      "policy", 180, 250,
-      "Industry and education matching research"),
-
-    person(11, "Huan Liu",
-      "policy", 270, 175,
-      "Industry and education matching research"),
-
-    person(12, "Qian Liu",
-      "policy", 280, 270,
-      "Industry and education matching research"),
-
-    person(13, "Siyi Li",
-      "policy", 40, 310,
-      "Industry and education matching research"),
-
-    person(14, "Jonathan Crook",
-      "service", -70, 205,
-      "Academic editorial collaboration"),
-
-    person(15, "Anthony Bellotti",
-      "service", -170, 145,
-      "Academic editorial collaboration"),
-
-    person(16, "Alan Forrest",
-      "service", -250, 65,
-      "Academic editorial collaboration"),
-
-    person(17, "Christophe Mues",
-      "service", -255, -35,
-      "Academic editorial collaboration"),
-
-    person(18, "Nadine Salkeld",
-      "service", -245, -125,
-      "Academic editorial collaboration"),
-
-    person(19, "Heqing Shi",
-      "service", -120, 290,
-      "Statistical Learning Group"),
-
-    person(20, "Yifan Qi",
-      "service", -230, 245,
-      "Statistical Learning Group"),
-
-    person(21, "Chenyang Guo",
-      "service", -330, 155,
-      "Statistical Learning Group"),
-
-    person(22, "Yizhuo Hu",
-      "service", -325, -180,
-      "Statistical Learning Group")
-  ];
-
-  var edgeData = [];
-
-  for (var i = 2; i <= 22; i++) {
-    edgeData.push({
-      from: 1,
-      to: i,
-      width: i <= 6 ? 2 : 1.2
-    });
-  }
-
-  // Shared research outputs
-  edgeData.push(
-    { from: 3, to: 4, dashes: true },
-    { from: 2, to: 7, dashes: true },
-    { from: 8, to: 9, dashes: true }
-  );
-
-  function initNetwork() {
-    var container =
-      document.getElementById("collaboration-network");
-
-    if (!container || !window.vis ||
-        !window.vis.Network || !window.vis.DataSet) {
-      showError("The network library could not be loaded.");
-      return;
-    }
-
-    var nodes = new vis.DataSet(nodeData);
-    var edges = new vis.DataSet(edgeData);
-
-    var options = {
-      autoResize: true,
-
-      groups: {
-        central: {
-          color: colors.central,
-          font: { size: 18, bold: true }
-        },
-        ai: {
-          color: colors.ai
-        },
-        statistics: {
-          color: colors.statistics
-        },
-        policy: {
-          color: colors.policy
-        },
-        service: {
-          color: colors.service
-        }
-      },
-
-      nodes: {
-        shape: "dot",
-        borderWidth: 1,
-        font: {
-          face: "Arial",
-          size: 13,
-          color: "#343b45"
-        },
-        shadow: false
-      },
-
-      edges: {
-        color: {
-          color: "#c6ced7",
-          highlight: "#63778a",
-          hover: "#63778a"
-        },
-        smooth: false,
-        selectionWidth: 2
-      },
-
-      physics: {
-        enabled: false
-      },
-
-      interaction: {
-        hover: true,
-        tooltipDelay: 150,
-        dragNodes: true,
-        dragView: true,
-        zoomView: true,
-        navigationButtons: true
-      }
-    };
-
-    network = new vis.Network(
-      container,
-      { nodes: nodes, edges: edges },
-      options
-    );
-
-    function fitNetwork() {
-      if (!network) return;
-      network.redraw();
-      network.fit({
-        animation: false
-      });
-    }
-
-    network.once("afterDrawing", function () {
-      fitNetwork();
-    });
-
-    document
-      .getElementById("collab-reset")
-      .addEventListener("click", fitNetwork);
-
-    window.addEventListener("resize", fitNetwork);
-  }
-
-  function showError(message) {
-    var error = document.getElementById("collab-error");
-    if (error) {
-      error.style.display = "block";
-      error.textContent = message;
-    }
-  }
-
-  function loadNetworkLibrary() {
-    if (window.vis && window.vis.Network) {
-      initNetwork();
-      return;
-    }
-
-    var script = document.createElement("script");
-
-    script.src =
-      "https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js";
-
-    script.onload = initNetwork;
-
-    script.onerror = function () {
-      var fallback = document.createElement("script");
-
-      fallback.src =
-        "https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js";
-
-      fallback.onload = initNetwork;
-
-      fallback.onerror = function () {
-        showError(
-          "Unable to load the network visualisation library. Please check the browser console or network connection."
-        );
-      };
-
-      document.head.appendChild(fallback);
-    };
-
-    document.head.appendChild(script);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      loadNetworkLibrary
-    );
-  } else {
-    loadNetworkLibrary();
-  }
-})();
-</script>
+<p class="collab-note">
+  The network illustrates documented research, co-authorship,
+  editorial, and research-community connections. Group
+  membership indicates the nature of the connection; it
+  does not imply that every person within a group has
+  collaborated directly with every other member.
+</p>
