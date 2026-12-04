@@ -6,18 +6,23 @@ author_profile: true
 ---
 
 <style>
+/* Introduction */
 .collab-intro {
+  max-width: 850px;
   font-size: .92em;
   line-height: 1.75;
+  color: #414b57;
   margin-bottom: 22px;
 }
 
+/* Network container */
 .collab-visual {
   width: 100%;
   overflow: hidden;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e1e7ee;
   border-radius: 12px;
   background: #ffffff;
+  box-shadow: 0 3px 14px rgba(30, 50, 70, .04);
 }
 
 .collab-visual svg {
@@ -26,346 +31,510 @@ author_profile: true
   height: auto;
 }
 
+/* Research clusters */
 .collab-visual .cluster {
-  fill: #f8fafc;
-  stroke: #e5e9ee;
+  fill: #fbfcfe;
+  stroke: #e5eaf0;
   stroke-width: 1.5;
 }
 
-.collab-visual .connection {
-  fill: none;
-  stroke: #cbd5e1;
-  stroke-width: 2;
+.collab-visual .cluster-heading {
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  fill: #ffffff;
+  text-anchor: middle;
+  dominant-baseline: middle;
 }
 
+/* Edges */
+.collab-visual .connection {
+  stroke: #cbd5df;
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.collab-visual .primary-connection {
+  stroke-width: 3;
+  stroke-opacity: .55;
+  fill: none;
+}
+
+.collab-visual .service-connection {
+  stroke-dasharray: 7 5;
+}
+
+/* Researcher nodes */
 .collab-visual .person rect {
-  fill: white;
+  fill: #ffffff;
   stroke: #d7e0e9;
-  stroke-width: 1.4;
+  stroke-width: 1.3;
 }
 
 .collab-visual .person text {
-  fill: #354052;
-  font-size: 17px;
+  fill: #344256;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
   text-anchor: middle;
   dominant-baseline: middle;
-  font-family: Arial, sans-serif;
+  pointer-events: none;
+}
+
+.collab-visual .person {
+  transition: opacity .2s ease;
+}
+
+.collab-visual a .person {
+  cursor: pointer;
+}
+
+.collab-visual .person rect {
+  transition:
+    fill .2s ease,
+    stroke .2s ease,
+    stroke-width .2s ease;
 }
 
 .collab-visual .person:hover rect {
-  fill: #e8f2fa;
-  stroke: #477ea8;
-  stroke-width: 2;
+  fill: #edf5fc;
+  stroke: #3478b8;
+  stroke-width: 2.5;
 }
 
-.collab-visual .group-title {
+.collab-visual .person:hover text {
+  fill: #194f79;
+  font-weight: 600;
+}
+
+/* Centre */
+.collab-visual .centre-name {
   font-family: Arial, sans-serif;
-  font-size: 19px;
+  font-size: 25px;
   font-weight: 700;
-  text-anchor: middle;
   fill: #ffffff;
+  text-anchor: middle;
 }
 
-.collab-visual .hub-label {
+.collab-visual .centre-affiliation {
   font-family: Arial, sans-serif;
-  font-size: 19px;
-  font-weight: 700;
+  font-size: 14px;
+  fill: #e7f0f8;
   text-anchor: middle;
-  dominant-baseline: middle;
-  fill: #ffffff;
 }
 
-.collab-visual .central-label {
-  font-family: Arial, sans-serif;
-  font-size: 23px;
-  font-weight: 700;
-  text-anchor: middle;
-  dominant-baseline: middle;
-  fill: #ffffff;
-}
-
-.collab-note {
-  margin-top: 15px;
+/* Supporting notes */
+.collab-caption {
   font-size: .78em;
-  color: #586575;
   line-height: 1.7;
+  color: #637083;
+  margin-top: 14px;
+}
+
+.collab-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  font-size: .8em;
+  margin-top: 18px;
+}
+
+.collab-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.collab-legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Mobile: horizontal scrolling keeps names readable */
+@media (max-width: 700px) {
+  .collab-visual {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .collab-visual svg {
+    width: 950px;
+    max-width: none;
+  }
+
+  .collab-intro {
+    font-size: .88em;
+  }
 }
 </style>
 
 <p class="collab-intro">
-My academic collaboration network spans artificial
-intelligence and algorithmic fairness, regional economic
-research, academic editorial activities, and research
-community building. The visualisation connects collaborators
-through their respective research and academic activities.
-Hover over individual names to explore their connections.
+This network visualises my academic connections across
+<strong>artificial intelligence and algorithmic fairness,
+regional economic and policy research,
+academic editorial collaboration,
+and research community building</strong>.
+The central node represents my research activities,
+while the four surrounding clusters distinguish
+different types of scholarly connections.
+Hover over a name for more information, and click
+linked names to visit their academic profiles.
 </p>
 
 <div class="collab-visual">
-
-<svg viewBox="0 0 1200 840"
+<svg viewBox="0 0 1200 930"
      xmlns="http://www.w3.org/2000/svg"
      role="img"
-     aria-label="Shiqi Fang academic collaboration network">
+     aria-label="Academic collaboration network centred on Shiqi Fang">
 
-<!-- Cluster backgrounds -->
-<rect class="cluster" x="20" y="20"
-      width="525" height="320" rx="18"/>
+  <!-- =========================== -->
+  <!-- BACKGROUND CLUSTER PANELS   -->
+  <!-- =========================== -->
 
-<rect class="cluster" x="655" y="20"
-      width="525" height="320" rx="18"/>
+  <rect class="cluster"
+        x="20" y="20"
+        width="540" height="375" rx="18"/>
 
-<rect class="cluster" x="20" y="490"
-      width="525" height="330" rx="18"/>
+  <rect class="cluster"
+        x="640" y="20"
+        width="540" height="375" rx="18"/>
 
-<rect class="cluster" x="655" y="490"
-      width="525" height="330" rx="18"/>
+  <rect class="cluster"
+        x="20" y="535"
+        width="540" height="375" rx="18"/>
 
-<!-- Main connections -->
-<g class="connection">
-  <path d="M600 410 L260 96"/>
-  <path d="M600 410 L920 96"/>
-  <path d="M600 410 L260 565"/>
-  <path d="M600 410 L920 565"/>
-</g>
+  <rect class="cluster"
+        x="640" y="535"
+        width="540" height="375" rx="18"/>
 
-<!-- Internal network connections -->
-<g class="connection">
-  <!-- AI -->
-  <path d="M260 96 L135 175"/>
-  <path d="M260 96 L385 175"/>
-  <path d="M260 96 L135 237"/>
-  <path d="M260 96 L385 237"/>
-  <path d="M260 96 L260 299"/>
+  <!-- =========================== -->
+  <!-- CONNECTIONS FROM CENTRE     -->
+  <!-- =========================== -->
 
-  <!-- Policy research -->
-  <path d="M920 96 L770 175"/>
-  <path d="M920 96 L1050 175"/>
-  <path d="M920 96 L770 237"/>
-  <path d="M920 96 L1050 237"/>
-  <path d="M920 96 L770 299"/>
-  <path d="M920 96 L1050 299"/>
+  <g>
+    <path class="primary-connection"
+          stroke="#3677a7"
+          d="M600 465 Q480 270 290 95"/>
 
-  <!-- Editorial collaboration -->
-  <path d="M260 565 L135 640"/>
-  <path d="M260 565 L385 640"/>
-  <path d="M260 565 L135 710"/>
-  <path d="M260 565 L385 710"/>
-  <path d="M260 565 L260 780"/>
+    <path class="primary-connection"
+          stroke="#c18a43"
+          d="M600 465 Q720 270 910 95"/>
 
-  <!-- Research community -->
-  <path d="M920 565 L785 660"/>
-  <path d="M920 565 L1040 660"/>
-  <path d="M920 565 L785 740"/>
-  <path d="M920 565 L1040 740"/>
-</g>
+    <path class="primary-connection service-connection"
+          stroke="#8568a7"
+          d="M600 465 Q480 650 290 605"/>
 
-<!-- Cluster title nodes -->
+    <path class="primary-connection service-connection"
+          stroke="#408a76"
+          d="M600 465 Q720 650 910 605"/>
+  </g>
 
-<rect x="103" y="68" width="314"
-      height="56" rx="28" fill="#3478b8"/>
-<text class="group-title" x="260" y="101">
-  AI &amp; Fairness
-</text>
+  <!-- =========================== -->
+  <!-- CONNECTIONS WITHIN CLUSTERS -->
+  <!-- =========================== -->
 
-<rect x="747" y="68" width="346"
-      height="56" rx="28" fill="#d18a36"/>
-<text class="group-title" x="920" y="101">
-  Regional Policy Research
-</text>
+  <g class="connection">
+    <!-- AI & Fairness -->
+    <path d="M290 95 L155 165"/>
+    <path d="M290 95 L425 165"/>
+    <path d="M290 95 L155 245"/>
+    <path d="M290 95 L425 245"/>
+    <path d="M290 95 L155 325"/>
+    <path d="M290 95 L425 325"/>
 
-<rect x="95" y="537" width="330"
-      height="56" rx="28" fill="#8261a8"/>
-<text class="group-title" x="260" y="570">
-  Editorial Collaboration
-</text>
+    <!-- Regional Policy -->
+    <path d="M910 95 L775 165"/>
+    <path d="M910 95 L1045 165"/>
+    <path d="M910 95 L775 245"/>
+    <path d="M910 95 L1045 245"/>
+    <path d="M910 95 L775 325"/>
+    <path d="M910 95 L1045 325"/>
 
-<rect x="751" y="537" width="338"
-      height="56" rx="28" fill="#32886b"/>
-<text class="group-title" x="920" y="570">
-  Research Community
-</text>
+    <!-- Editorial Collaboration -->
+    <path d="M290 605 L155 675"/>
+    <path d="M290 605 L425 675"/>
+    <path d="M290 605 L155 755"/>
+    <path d="M290 605 L425 755"/>
+    <path d="M290 605 L155 835"/>
+    <path d="M290 605 L425 835"/>
 
-<!-- Central researcher -->
-<circle cx="600" cy="410" r="103"
-        fill="#ffffff"
-        stroke="#e2e8f0"
-        stroke-width="3"/>
+    <!-- Research Community -->
+    <path d="M910 605 L775 700"/>
+    <path d="M910 605 L1045 700"/>
+    <path d="M910 605 L775 800"/>
+    <path d="M910 605 L1045 800"/>
+  </g>
 
-<circle cx="600" cy="410" r="88"
-        fill="#b55252"/>
+  <!-- =========================== -->
+  <!-- CLUSTER HEADING CAPSULES    -->
+  <!-- =========================== -->
 
-<text class="central-label" x="600" y="408">
-  Shiqi Fang
-</text>
+  <rect x="135" y="61"
+        width="310" height="65" rx="32"
+        fill="#3677a7"/>
 
-<text x="600" y="438"
-      font-family="Arial, sans-serif"
-      font-size="15"
-      text-anchor="middle"
-      fill="#ffffff">
-  University of Edinburgh
-</text>
+  <text class="cluster-heading" x="290" y="95">
+    AI &amp; Fairness
+  </text>
 
-<!-- AI and Fairness -->
+  <rect x="732" y="61"
+        width="356" height="65" rx="32"
+        fill="#c18a43"/>
 
-<a href="https://www.business-school.ed.ac.uk/staff/zexun-chen"
-   target="_blank">
-<g class="person" transform="translate(135 175)">
-  <title>Zexun Chen — Algorithmic fairness and research collaboration</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Zexun Chen</text>
-</g>
-</a>
+  <text class="cluster-heading" x="910" y="95">
+    Regional Policy Research
+  </text>
 
-<g class="person" transform="translate(385 175)">
-  <title>Jake Ansell — Effort-centric fairness and credit risk</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Jake Ansell</text>
-</g>
+  <rect x="113" y="572"
+        width="354" height="65" rx="32"
+        fill="#8568a7"/>
 
-<a href="https://www.business-school.ed.ac.uk/staff/galina-andreeva"
-   target="_blank">
-<g class="person" transform="translate(135 237)">
-  <title>Galina Andreeva — Research collaboration</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Galina Andreeva</text>
-</g>
-</a>
+  <text class="cluster-heading" x="290" y="605">
+    Editorial Collaboration
+  </text>
 
-<a href="https://fis.hu-berlin.de/converis/portal/detail/Person/400272392"
-   target="_blank">
-<g class="person" transform="translate(385 237)">
-  <title>Stefan Lessmann — Algorithmic fairness and feature selection</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Stefan Lessmann</text>
-</g>
-</a>
+  <rect x="738" y="572"
+        width="344" height="65" rx="32"
+        fill="#408a76"/>
 
-<g class="person" transform="translate(260 299)">
-  <title>Ke Bi — Fair credit scoring and risk modelling</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Ke Bi</text>
-</g>
+  <text class="cluster-heading" x="910" y="605">
+    Research Community
+  </text>
 
-<!-- Regional Policy Research -->
+  <!-- =========================== -->
+  <!-- AI & FAIRNESS: 6 PEOPLE     -->
+  <!-- =========================== -->
 
-<g class="person" transform="translate(770 175)">
-  <title>Xiao Yang — Regional economic development research</title>
-  <rect x="-95" y="-23" width="190" height="46" rx="23"/>
-  <text>Xiao Yang</text>
-</g>
+  <a href="https://www.business-school.ed.ac.uk/staff/zexun-chen"
+     target="_blank" rel="noopener noreferrer">
+    <g class="person" transform="translate(155 165)">
+      <title>Zexun Chen — Effort-centric fairness, peer auditing and research collaboration</title>
+      <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+      <text>Zexun Chen</text>
+    </g>
+  </a>
 
-<g class="person" transform="translate(1050 175)">
-  <title>Xiaoling Zheng — Industry and education matching</title>
-  <rect x="-105" y="-23" width="210" height="46" rx="23"/>
-  <text>Xiaoling Zheng</text>
-</g>
+  <a href="https://www.business-school.ed.ac.uk/staff/jake-ansell"
+     target="_blank" rel="noopener noreferrer">
+    <g class="person" transform="translate(425 165)">
+      <title>Jake Ansell — University of Edinburgh Business School; algorithmic fairness and credit risk</title>
+      <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+      <text>Jake Ansell</text>
+    </g>
+  </a>
 
-<g class="person" transform="translate(770 237)">
-  <title>Shumin Tang — Industry and education matching</title>
-  <rect x="-95" y="-23" width="190" height="46" rx="23"/>
-  <text>Shumin Tang</text>
-</g>
+  <a href="https://www.business-school.ed.ac.uk/staff/galina-andreeva"
+     target="_blank" rel="noopener noreferrer">
+    <g class="person" transform="translate(155 245)">
+      <title>Galina Andreeva — Research collaboration in credit risk and fairness</title>
+      <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+      <text>Galina Andreeva</text>
+    </g>
+  </a>
 
-<g class="person" transform="translate(1050 237)">
-  <title>Huan Liu — Industry and education matching</title>
-  <rect x="-105" y="-23" width="210" height="46" rx="23"/>
-  <text>Huan Liu</text>
-</g>
+  <a href="https://fis.hu-berlin.de/converis/portal/detail/Person/400272392"
+     target="_blank" rel="noopener noreferrer">
+    <g class="person" transform="translate(425 245)">
+      <title>Stefan Lessmann — Algorithmic fairness and feature selection research</title>
+      <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+      <text>Stefan Lessmann</text>
+    </g>
+  </a>
 
-<g class="person" transform="translate(770 299)">
-  <title>Qian Liu — Industry and education matching</title>
-  <rect x="-95" y="-23" width="190" height="46" rx="23"/>
-  <text>Qian Liu</text>
-</g>
+  <g class="person" transform="translate(155 325)">
+    <title>Ke Bi — Fair credit scoring and financial risk modelling</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Ke Bi</text>
+  </g>
 
-<g class="person" transform="translate(1050 299)">
-  <title>Siyi Li — Industry and education matching</title>
-  <rect x="-105" y="-23" width="210" height="46" rx="23"/>
-  <text>Siyi Li</text>
-</g>
+  <g class="person" transform="translate(425 325)">
+    <title>Shiqi Ma — Algorithmic fairness and feature selection research</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Shiqi Ma</text>
+  </g>
 
-<!-- Editorial Collaboration -->
+  <!-- =========================== -->
+  <!-- REGIONAL POLICY: 6 PEOPLE  -->
+  <!-- =========================== -->
 
-<a href="https://www.business-school.ed.ac.uk/staff/jonathan-crook"
-   target="_blank">
-<g class="person" transform="translate(135 640)">
-  <title>Jonathan Crook — Academic editorial collaboration</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Jonathan Crook</text>
-</g>
-</a>
+  <g class="person" transform="translate(775 165)">
+    <title>Xiao Yang — Regional economic and financial development research</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Xiao Yang</text>
+  </g>
 
-<a href="https://www.nottingham.edu.cn/en/science-engineering/people/inspiring-people/anthony-bellotti.aspx"
-   target="_blank">
-<g class="person" transform="translate(385 640)">
-  <title>Anthony Bellotti — Academic editorial collaboration</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Anthony Bellotti</text>
-</g>
-</a>
+  <g class="person" transform="translate(1045 165)">
+    <title>Xiaoling Zheng — Industry and higher education matching research</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Xiaoling Zheng</text>
+  </g>
 
-<a href="https://crc.business-school.ed.ac.uk/about/members/alan-forrest"
-   target="_blank">
-<g class="person" transform="translate(135 710)">
-  <title>Alan Forrest — Academic editorial collaboration</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Alan Forrest</text>
-</g>
-</a>
+  <g class="person" transform="translate(775 245)">
+    <title>Shumin Tang — Industry and education matching research</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Shumin Tang</text>
+  </g>
 
-<a href="https://www.southampton.ac.uk/people/5wzzz9/professor-christophe-mues"
-   target="_blank">
-<g class="person" transform="translate(385 710)">
-  <title>Christophe Mues — Academic editorial collaboration</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Christophe Mues</text>
-</g>
-</a>
+  <g class="person" transform="translate(1045 245)">
+    <title>Huan Liu — Industry and education matching research</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Huan Liu</text>
+  </g>
 
-<a href="https://www.crc.business-school.ed.ac.uk/news/new-centre-manager-nadine-salkeld"
-   target="_blank">
-<g class="person" transform="translate(260 780)">
-  <title>Nadine Salkeld — Academic editorial collaboration</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Nadine Salkeld</text>
-</g>
-</a>
+  <g class="person" transform="translate(775 325)">
+    <title>Qian Liu — Industry and education matching research</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Qian Liu</text>
+  </g>
 
-<!-- Research Community -->
+  <g class="person" transform="translate(1045 325)">
+    <title>Siyi Li — Industry and education matching research</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Siyi Li</text>
+  </g>
 
-<g class="person" transform="translate(785 660)">
-  <title>Heqing Shi — Statistical Learning Group</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Heqing Shi</text>
-</g>
+  <!-- =========================== -->
+  <!-- EDITORIAL: 6 PEOPLE        -->
+  <!-- =========================== -->
 
-<g class="person" transform="translate(1040 660)">
-  <title>Yifan Qi — Statistical Learning Group</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Yifan Qi</text>
-</g>
+  <a href="https://www.business-school.ed.ac.uk/staff/jonathan-crook"
+     target="_blank" rel="noopener noreferrer">
+    <g class="person" transform="translate(155 675)">
+      <title>Jonathan Crook — Academic editorial collaboration</title>
+      <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+      <text>Jonathan Crook</text>
+    </g>
+  </a>
 
-<g class="person" transform="translate(785 740)">
-  <title>Chenyang Guo — Statistical Learning Group</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Chenyang Guo</text>
-</g>
+  <a href="https://www.nottingham.edu.cn/en/science-engineering/people/inspiring-people/anthony-bellotti.aspx"
+     target="_blank" rel="noopener noreferrer">
+    <g class="person" transform="translate(425 675)">
+      <title>Anthony Bellotti — Academic editorial collaboration</title>
+      <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+      <text>Anthony Bellotti</text>
+    </g>
+  </a>
 
-<g class="person" transform="translate(1040 740)">
-  <title>Yizhuo Hu — Statistical Learning Group</title>
-  <rect x="-100" y="-23" width="200" height="46" rx="23"/>
-  <text>Yizhuo Hu</text>
-</g>
+  <a href="https://crc.business-school.ed.ac.uk/about/members/alan-forrest"
+     target="_blank" rel="noopener noreferrer">
+    <g class="person" transform="translate(155 755)">
+      <title>Alan Forrest — Academic editorial collaboration</title>
+      <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+      <text>Alan Forrest</text>
+    </g>
+  </a>
+
+  <a href="https://www.southampton.ac.uk/people/5wzzz9/professor-christophe-mues"
+     target="_blank" rel="noopener noreferrer">
+    <g class="person" transform="translate(425 755)">
+      <title>Christophe Mues — Academic editorial collaboration</title>
+      <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+      <text>Christophe Mues</text>
+    </g>
+  </a>
+
+  <a href="https://www.crc.business-school.ed.ac.uk/news/new-centre-manager-nadine-salkeld"
+     target="_blank" rel="noopener noreferrer">
+    <g class="person" transform="translate(155 835)">
+      <title>Nadine Salkeld — Academic editorial collaboration</title>
+      <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+      <text>Nadine Salkeld</text>
+    </g>
+  </a>
+
+  <a href="https://www.business-school.ed.ac.uk/staff/galina-andreeva"
+     target="_blank" rel="noopener noreferrer">
+    <g class="person" transform="translate(425 835)">
+      <title>Galina Andreeva — Research and academic editorial collaboration</title>
+      <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+      <text>Galina Andreeva</text>
+    </g>
+  </a>
+
+  <!-- =========================== -->
+  <!-- RESEARCH COMMUNITY         -->
+  <!-- =========================== -->
+
+  <g class="person" transform="translate(775 700)">
+    <title>Heqing Shi — Statistical Learning Group</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Heqing Shi</text>
+  </g>
+
+  <g class="person" transform="translate(1045 700)">
+    <title>Yifan Qi — Statistical Learning Group</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Yifan Qi</text>
+  </g>
+
+  <g class="person" transform="translate(775 800)">
+    <title>Chenyang Guo — Statistical Learning Group</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Chenyang Guo</text>
+  </g>
+
+  <g class="person" transform="translate(1045 800)">
+    <title>Yizhuo Hu — Statistical Learning Group</title>
+    <rect x="-112" y="-24" width="224" height="48" rx="24"/>
+    <text>Yizhuo Hu</text>
+  </g>
+
+  <!-- =========================== -->
+  <!-- CENTRAL NODE                -->
+  <!-- =========================== -->
+
+  <circle cx="600" cy="465" r="106"
+          fill="#ffffff"
+          stroke="#e1e7ee"
+          stroke-width="3"/>
+
+  <circle cx="600" cy="465" r="91"
+          fill="#365a77"/>
+
+  <text class="centre-name" x="600" y="458">
+    Shiqi Fang
+  </text>
+
+  <text class="centre-affiliation" x="600" y="484">
+    University of Edinburgh
+  </text>
 
 </svg>
 </div>
 
-<p class="collab-note">
-  The network illustrates documented research, co-authorship,
-  editorial, and research-community connections. Group
-  membership indicates the nature of the connection; it
-  does not imply that every person within a group has
-  collaborated directly with every other member.
+<div class="collab-legend">
+  <span class="collab-legend-item">
+    <i class="collab-legend-dot"
+       style="background:#3677a7"></i>
+    AI &amp; Fairness
+  </span>
+
+  <span class="collab-legend-item">
+    <i class="collab-legend-dot"
+       style="background:#c18a43"></i>
+    Regional Policy Research
+  </span>
+
+  <span class="collab-legend-item">
+    <i class="collab-legend-dot"
+       style="background:#8568a7"></i>
+    Editorial Collaboration
+  </span>
+
+  <span class="collab-legend-item">
+    <i class="collab-legend-dot"
+       style="background:#408a76"></i>
+    Research Community
+  </span>
+</div>
+
+<p class="collab-caption">
+  Solid connections indicate research-related links;
+  dashed connections represent editorial or
+  academic-community activities.
+  Individuals may appear in more than one category
+  where their academic connections span multiple roles.
+  Group membership does not imply direct collaboration
+  between every pair of individuals.
 </p>
