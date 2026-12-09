@@ -19,7 +19,7 @@ author_profile: true
     📄 English CV (PDF)
   </a>
 
-  <a href="{{ '/filesShiqi_Fang_Academic_chinese.pdf' | relative_url }}"
+  <a href="{{ '/files/Shiqi_Fang_Academic_chinese.pdf' | relative_url }}"
      target="_blank"
      rel="noopener noreferrer">
     📄 中文简历 (PDF)
