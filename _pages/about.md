@@ -22,7 +22,7 @@ redirect_from:
     📄 English CV (PDF)
   </a>
 
-  <a href="{{ '/files/Shiqi_Fang_Academic_chinese.pdf' | relative_url }}"
+  <a href="{{ '/files/Shiqi_Fang_CV_chinese.pdf' | relative_url }}"
      target="_blank"
      rel="noopener noreferrer">
     📄 中文简历 (PDF)
