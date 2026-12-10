@@ -18,13 +18,13 @@ redirect_from:
   margin-bottom: 30px;
   font-size: 0.92em;
 ">
-  <a href="{{ '/files/Shiqi_Fang_Academic_CV.pdf' | relative_url }}"
+  <a href="{{ '/files/Shiqi_Fang_CV.pdf' | relative_url }}"
      target="_blank"
      rel="noopener noreferrer">
     📄 English CV (PDF)
   </a>
 
-  <a href="{{ '/files/Shiqi_Fang_Academic_CV_chinese.pdf' | relative_url }}"
+  <a href="{{ '/files/Shiqi_Fang_CV_chinese.pdf' | relative_url }}"
      target="_blank"
      rel="noopener noreferrer">
     📄 中文简历 (PDF)
