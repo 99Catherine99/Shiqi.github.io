@@ -10,6 +10,7 @@ redirect_from:
 
 <!-- CV Downloads -->
 
+
 <div style="
   display: flex;
   flex-wrap: wrap;
@@ -18,18 +19,21 @@ redirect_from:
   margin-bottom: 30px;
   font-size: 0.92em;
 ">
-  <a href="{{ '/files/Shiqi_Fang_CV.pdf' | relative_url }}"
+
+  <a href="https://99catherine99.github.io/Shiqi.github.io/files/Shiqi_Fang_CV.pdf"
      target="_blank"
      rel="noopener noreferrer">
     📄 English CV (PDF)
   </a>
 
-  <a href="{{ '/files/Shiqi_Fang_CV_chinese.pdf' | relative_url }}"
+  <a href="https://99catherine99.github.io/Shiqi.github.io/files/Shiqi_Fang_CV_chinese.pdf"
      target="_blank"
      rel="noopener noreferrer">
     📄 中文简历 (PDF)
   </a>
+
 </div>
+
 
 
 ## About Me
